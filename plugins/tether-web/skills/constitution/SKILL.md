@@ -21,13 +21,13 @@ It is not a style guide. A rule belongs here only when breaking it sends a chang
 | No key, `.claude/constitution.md` exists | That file, read on top of the default set |
 | Neither exists | The default set in `references/default-constitution.md` |
 
-The project file uses the default set's columns (`Id | Rule | Check`). A matching id replaces the default; a default it does not name still applies; a new rule takes the next free id (`CON-11`, …).
+The project file uses the default set's columns (`Id | Rule | Check`). A matching id replaces the default; a default it does not name still applies; a new rule takes the next free id (`CON-15`, …).
 
 ```markdown
 | Id | Rule | Check |
 |---|---|---|
 | CON-9 | waived: mid-migration off the legacy dialog service; a new dialog may wrap it until then | — |
-| CON-11 | Money is an integer in minor units from the API to the template; only the currency pipe formats it | `toFixed(`, `/ 100` in a touched file |
+| CON-15 | Money is an integer in minor units from the API to the template; only the currency pipe formats it | `toFixed(`, `/ 100` in a touched file |
 ```
 
 **Ids are stable.** Never renumbered or reused. A dropped rule stays as `waived: <reason>`; deleting the row brings the default back.
