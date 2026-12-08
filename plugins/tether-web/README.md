@@ -128,6 +128,7 @@ Skills are referenced as `tether-web:<skill>`.
 | `testing-jest-spectator` | Jest specs with Spectator for components, services, stores, pipes and utils: factories, `data-testid` queries, fixtures by spread, stores through `TestBed`, `rxMethod` and `resource` in tests, what not to mock; recipes in `references/recipes.md`. | original |
 | `tailwind-tokens` | Tailwind 3 classes: scale tokens over arbitrary values, colour tokens by name, no fixed width or height on a layout box, two-column frames, when an arbitrary value is allowed. | original |
 | `ui-check-playwright-cli` | How the ui-checker drives `playwright-cli`: the `UI:` line grammar, `scripts/ui-check.sh` for one text check with a screenshot, and what to do when an assertion fails. | original |
+| `writing-review-comments` | Turning reviewer findings into pull request comments for a person: thanks, the rule id, the reason from the constitution's `references/why.md`, a concrete suggestion, a summary comment, and drafts shown to the owner before anything is posted. | original |
 | `syncing-docs` | Checking specs, plans, ADRs, the rules files and the follow-ups register against the code at the end of a branch. | original |
 
 No skill in 0.2.0 is vendored, so the plugin carries no third-party licence files.
