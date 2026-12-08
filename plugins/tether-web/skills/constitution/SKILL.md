@@ -43,7 +43,7 @@ The project file uses the default set's columns (`Id | Rule | Check`). A matchin
 | `code-reviewer` | Names the id when a finding is also a breach. |
 | The dispatcher | Refutes a finding citing an unknown or waived id. |
 
-Each default rule has a one-line reason in [references/why.md](references/why.md). The id says what breaks; the reason says what it protects. Quote it wherever a person, not an agent, reads the finding.
+Each default rule has a one-line reason in [references/why.md](references/why.md). The id says what breaks; the reason says what it protects. Quote it wherever a person, not an agent, reads the finding; `tether-web:writing-review-comments` does this for pull request comments.
 
 A cited row looks like:
 
