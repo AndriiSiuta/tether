@@ -6,6 +6,7 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 
 ### tether-web
 - `constitution`: four new default rules. `CON-11` keeps utils, `computed()` and update callbacks pure, with the clock, ids, randomness and services passed in. `CON-12` changes state by replacement, never in place. `CON-13` parses input once at the data-access boundary. `CON-14` returns an expected failure as a discriminated union instead of throwing. The example of a project rule now takes `CON-15`. A project file that already numbered its own rules `CON-11`…`CON-14` replaces these defaults with them: renumber those rows from `CON-15` to keep both.
+- `constitution`: `references/why.md` gives every default rule a one-line reason with its source, for reviewers to quote.
 
 ## v0.5.0
 
