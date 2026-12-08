@@ -17,7 +17,7 @@ claude plugin install tether-web@tether --scope local
 From GitHub, pinned to a tag:
 
 ```
-claude plugin marketplace add AndriiSiuta/tether#v0.5.0
+claude plugin marketplace add AndriiSiuta/tether#v0.6.0
 claude plugin install tether-nx@tether --scope local
 claude plugin install tether-web@tether --scope local
 ```
@@ -131,7 +131,7 @@ Skills are referenced as `tether-web:<skill>`.
 | `writing-review-comments` | Turning reviewer findings into pull request comments for a person: thanks, the rule id, the reason from the constitution's `references/why.md`, a concrete suggestion, a summary comment, and drafts shown to the owner before anything is posted. | original |
 | `syncing-docs` | Checking specs, plans, ADRs, the rules files and the follow-ups register against the code at the end of a branch. | original |
 
-No skill in 0.2.0 is vendored, so the plugin carries no third-party licence files.
+No skill in 0.3.0 is vendored, so the plugin carries no third-party licence files.
 
 ## Evals
 

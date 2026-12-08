@@ -2,9 +2,9 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
-## Unreleased
+## v0.6.0
 
-### tether-web
+### tether-web 0.3.0
 - `constitution`: four new default rules. `CON-11` keeps utils, `computed()` and update callbacks pure, with the clock, ids, randomness and services passed in. `CON-12` changes state by replacement, never in place. `CON-13` parses input once at the data-access boundary. `CON-14` returns an expected failure as a discriminated union instead of throwing. The example of a project rule now takes `CON-15`. A project file that already numbered its own rules `CON-11`…`CON-14` replaces these defaults with them: renumber those rows from `CON-15` to keep both.
 - `constitution`: `references/why.md` gives every default rule a one-line reason with its source, for reviewers to quote.
 - New skill `writing-review-comments`: turns a reviewer table into pull request comments for a person. Each comment is specific thanks, the rule id and line, the reason from `why.md`, and a suggestion asked as a question. `minor` findings are marked `Optional:` and ideas with no rule are marked `Idea:`. A summary comment carries the counts, and the owner sees every draft before it is posted.
