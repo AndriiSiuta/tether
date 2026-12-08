@@ -2,6 +2,11 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## Unreleased
+
+### tether-web
+- `constitution`: four new default rules. `CON-11` keeps utils, `computed()` and update callbacks pure, with the clock, ids, randomness and services passed in. `CON-12` changes state by replacement, never in place. `CON-13` parses input once at the data-access boundary. `CON-14` returns an expected failure as a discriminated union instead of throwing. The example of a project rule now takes `CON-15`. A project file that already numbered its own rules `CON-11`…`CON-14` replaces these defaults with them: renumber those rows from `CON-15` to keep both.
+
 ## v0.5.0
 
 ### tether-rn 0.1.0
