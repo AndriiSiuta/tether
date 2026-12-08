@@ -43,6 +43,8 @@ The project file uses the default set's columns (`Id | Rule | Check`). A matchin
 | `code-reviewer` | Names the id when a finding is also a breach. |
 | The dispatcher | Refutes a finding citing an unknown or waived id. |
 
+Each default rule has a one-line reason in [references/why.md](references/why.md). The id says what breaks; the reason says what it protects. Quote it wherever a person, not an agent, reads the finding.
+
 A cited row looks like:
 
 ```markdown
@@ -54,6 +56,7 @@ A cited row looks like:
 - A project changes a rule in its own file: replace the row or mark it `waived: <reason>`. Never silently ignore an id.
 - A ruling that recurs in two reviews is a candidate: propose a draft row to the user; never add it yourself.
 - Long reasoning goes in an ADR (`tether-web:writing-adr`) the row links to.
+- A new default rule adds its reason to `references/why.md` in the same commit.
 
 ## Common mistakes
 
