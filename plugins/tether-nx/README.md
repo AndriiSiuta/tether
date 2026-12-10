@@ -2,7 +2,7 @@
 
 A Claude Code plugin of rules for Angular and Nx workspaces: one app, per-domain libraries under `libs/<scope>/<name>`, route-scoped providers, signals over RxJS, SignalStore, PrimeNG and Angular Material usage, layout reads, forms, template security, performance and accessibility. It ships skills only, as Markdown, with no agents, hooks or scripts. The agents that plan, implement and review against these rules live in the `tether-web` plugin from the same marketplace.
 
-> **Status: 0.4.0, early.** The rules are extracted from a production Angular/Nx workspace and have not yet been verified on other repositories. Rule ids are stable; wording may change. 0.3.0 moved the agents, the evals and four process skills to `tether-web`; 0.4.0 added the `DOM`, `FORM`, `SEC`, `PNG` and `MAT` ids and `TS-2`…`TS-12`. Please open an issue when a rule does not fit your workspace.
+> **Status: 0.5.0, early.** The rules are extracted from a production Angular/Nx workspace and have not yet been verified on other repositories. Rule ids are stable; wording may change. 0.3.0 moved the agents, the evals and four process skills to `tether-web`; 0.4.0 added the `DOM`, `FORM`, `SEC`, `PNG` and `MAT` ids and `TS-2`…`TS-12`; 0.5.0 added `ZL`, `SSR`, `I18N` and `UPG`. Please open an issue when a rule does not fit your workspace.
 
 ## What it is
 
@@ -26,7 +26,7 @@ Add `claude plugin install tether-web@tether --scope local` for the agents.
 From GitHub, pinned to a tag:
 
 ```
-claude plugin marketplace add AndriiSiuta/tether#v0.7.0
+claude plugin marketplace add AndriiSiuta/tether#v0.8.0
 claude plugin install tether-nx@tether --scope local
 ```
 
@@ -93,6 +93,10 @@ Skills are referenced as `tether-nx:<skill>`.
 | `ng-accessibility` | WCAG 2.2 AA, keyboard and screen-reader support, focus, contrast, reduced motion. | vendored, MIT |
 | `ng-signalstore` | NgRx SignalStore state: shared and derived state, entities, `rxMethod`, and the async shape of a store request (`tapResponse`, call state, no Observable-returning methods). | vendored, MIT, archived upstream |
 | `ng-primeng` | PrimeNG components: standalone imports, lazy and virtual-scroll tables, the Aura and Lara presets with design tokens; plus original rules `PNG-1`…`PNG-8` for restyling, overlay services, form inputs, accessibility and specs. | vendored, MIT, archived upstream; `PNG-*` original |
+| `ng-zoneless` | Change detection without zone.js: signals as the notification, no `NgZone.onStable`, reactive forms and timers, `PendingTasks`, specs with `whenStable`; rules `ZL-1`…`ZL-6` and the steps off zone.js. | original |
+| `ng-ssr-hydration` | Server rendering and hydration: browser-only code, same DOM on both sides, render modes, the transfer cache, `@defer` hydrate triggers, per-request state; rules `SSR-1`…`SSR-7`. | original |
+| `ng-i18n` | Translated text with built-in i18n or a runtime library: marking, keys, ICU plurals, locale-aware formats, whole sentences, per-locale builds; rules `I18N-1`…`I18N-6`. | original |
+| `ng-upgrade` | Angular and Nx upgrades: one major at a time, `nx migrate`, separate bump and fix commits, optional schematic migrations one per commit, breaking changes read first, rules files rechecked; rules `UPG-1`…`UPG-6`. | original |
 | `ng-material` | Angular Material and the CDK: per-component imports, Material 3 theming with `mat.theme` and override mixins, form fields with `mat-error`, tables, dialogs, accessibility, layout, and specs through component harnesses; rules `MAT-1`…`MAT-8`. | original |
 
 The process skills `investigating-codebase`, `writing-feature-spec`, `writing-adr` and `drawing-architecture-diagrams` moved to `tether-web` in 0.3.0 and are referenced as `tether-web:<skill>`.
@@ -101,7 +105,7 @@ The four vendored skills keep their upstream `LICENSE` files. Their sources, pin
 
 ## Rule ids
 
-The rule ids (`NX-*`, `FEAT-*`, `DI-*`, `SIG-*`, `CMP-*`, `COPY-1`, `TEST-1`, `TS-1`, `DOM-*`, `FORM-*`, `SEC-*`, `GUARD-*`) and what each one says are in the `angular-nx-conventions` skill, [`skills/angular-nx-conventions/SKILL.md`](skills/angular-nx-conventions/SKILL.md). `TS-2`…`TS-12` are the rows of the `typescript-style` recipe, in [`skills/typescript-style/SKILL.md`](skills/typescript-style/SKILL.md). The `GUARD-*` rules describe the checks a workspace should add so that the layout rules are enforced by tests and lint, not by review alone.
+The rule ids (`NX-*`, `FEAT-*`, `DI-*`, `SIG-*`, `CMP-*`, `COPY-1`, `TEST-1`, `TS-1`, `DOM-*`, `FORM-*`, `SEC-*`, `GUARD-*`; and `PNG-*`, `MAT-*`, `ZL-*`, `SSR-*`, `I18N-*`, `UPG-*` in the skills of those names) and what each one says are in the `angular-nx-conventions` skill, [`skills/angular-nx-conventions/SKILL.md`](skills/angular-nx-conventions/SKILL.md). `TS-2`…`TS-12` are the rows of the `typescript-style` recipe, in [`skills/typescript-style/SKILL.md`](skills/typescript-style/SKILL.md). The `GUARD-*` rules describe the checks a workspace should add so that the layout rules are enforced by tests and lint, not by review alone.
 
 ## Recommended
 
