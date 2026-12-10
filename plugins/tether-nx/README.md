@@ -87,7 +87,7 @@ Skills are referenced as `tether-nx:<skill>`.
 | Skill | Use it for | Source |
 |---|---|---|
 | `angular-nx-conventions` | Placement, library types and tags, imports, providers, the signals contract, components, copy and tests; holds the rule ids and the rules-file keys. | original |
-| `typescript-style` | TypeScript that states what it holds: view unions for loaded lists, absent values typed at the edge, typed column configs, pure sort and search. | original |
+| `typescript-style` | TypeScript that states what it holds: view unions for loaded lists, absent values typed at the edge, typed column configs, pure sort and search; rule ids `TS-2`…`TS-12`. | original |
 | `angular-architecture` | Where a file belongs and whether one part may import another: layers, provider scope, shared kit versus feature UI. | original |
 | `ng-performance` | Slow loads, jank, change detection, `@defer`, bundle size, Core Web Vitals. | vendored, MIT |
 | `ng-accessibility` | WCAG 2.2 AA, keyboard and screen-reader support, focus, contrast, reduced motion. | vendored, MIT |
@@ -100,7 +100,7 @@ The four vendored skills keep their upstream `LICENSE` files. Their sources, pin
 
 ## Rule ids
 
-The rule ids (`NX-*`, `FEAT-*`, `DI-*`, `SIG-*`, `CMP-*`, `COPY-1`, `TEST-1`, `TS-1`, `GUARD-*`) and what each one says are in the `angular-nx-conventions` skill, [`skills/angular-nx-conventions/SKILL.md`](skills/angular-nx-conventions/SKILL.md). The `GUARD-*` rules describe the checks a workspace should add so that the layout rules are enforced by tests and lint, not by review alone.
+The rule ids (`NX-*`, `FEAT-*`, `DI-*`, `SIG-*`, `CMP-*`, `COPY-1`, `TEST-1`, `TS-1`, `GUARD-*`) and what each one says are in the `angular-nx-conventions` skill, [`skills/angular-nx-conventions/SKILL.md`](skills/angular-nx-conventions/SKILL.md). `TS-2`…`TS-12` are the rows of the `typescript-style` recipe, in [`skills/typescript-style/SKILL.md`](skills/typescript-style/SKILL.md). The `GUARD-*` rules describe the checks a workspace should add so that the layout rules are enforced by tests and lint, not by review alone.
 
 ## Recommended
 

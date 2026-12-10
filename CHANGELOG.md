@@ -6,6 +6,13 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 
 ### tether-web
 - Three eval cases with a clean input, one beside each case that expects a failure: `conventions-reviewer-passes-clean-change`, `code-reviewer-passes-complete-change` and `plan-validator-dispatches-complete-plan` expect `Verdict: pass` or `Verdict: Dispatch` and no failing row, so an agent that always fails or always revises no longer passes the suite. They carry the `clean` tag.
+- `tailwind-tokens` rows are rules `TW-1`…`TW-10` and `testing-jest-spectator` has rules `JEST-1`…`JEST-9`. `conventions-reviewer` preloads both skills and checks `TS-2`…`TS-12`, `TW-*` and `JEST-*` on the touched `.ts` files, templates and specs, so a Tailwind or spec problem becomes a table row with an id a PR comment can cite. `implementer` preloads `tailwind-tokens`. Overrides for the new ids go in `.claude/tether-nx.md` with the others.
+
+### tether-nx
+- `typescript-style` recipe rows are rules `TS-2`…`TS-12`, next to `TS-1`.
+
+### Repository
+- `test/rule-ids.test.mjs` fails when a `tether-web` agent cites a rule id no `tether-nx` or `tether-web` skill defines, ranges such as `TS-2`…`TS-12` included.
 
 ## v0.6.0
 

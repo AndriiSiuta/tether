@@ -11,6 +11,22 @@ Read `.claude/tether-web.md` first; where it differs from this file, it wins.
 
 One spec beside the file it tests, one `it` per behaviour, each failing without its change (`CON-8`). Spectator builds the unit, fixtures build the data, and only the edge (network, persistence, dialogs, router) is replaced. Recipes with full code: `references/recipes.md`; the `Recipe` column names the section (`§6` is `## 6.`), so read only that one. Spectator's helpers come from `@ngneat/spectator/jest`; Angular's from `@angular/core/testing`.
 
+## Rule ids
+
+A reviewer cites these ids; a project replaces one with an `overrides:` line in `.claude/tether-nx.md`, where every rule override lives. Each points at the section that explains it.
+
+| Id | Rule | Where |
+|---|---|---|
+| `JEST-1` | One spec beside the file it tests, one `it` per behaviour, each failing without its change. | Overview, `CON-8` |
+| `JEST-2` | Components, hosts and stateless services are built with Spectator factories; a signal store through `TestBed` with every token it injects stubbed. | The recipe |
+| `JEST-3` | Inputs are set with `props` at creation or `setInput` after it, never by writing to the signal or field. | The recipe |
+| `JEST-4` | Every asserted node is queried by `data-testid`, never by CSS class, tag path or index. | The recipe |
+| `JEST-5` | Data comes from the owning library's fixture functions, overridden by spread; no object literal rebuilt per spec, no `as` cast to a model, no shared mutable state between tests. | The recipe, What not to mock |
+| `JEST-6` | No `NO_ERRORS_SCHEMA`, `CUSTOM_ELEMENTS_SCHEMA` or `as any`; an unknown element is fixed in the component's `imports`, and a heavy child is swapped with `overrideComponents`. | Unknown elements |
+| `JEST-7` | Async is settled the way its table row says before it is asserted: `TestBed.tick()` for effects and signal-fed `rxMethod`, `whenStable()` before a resource's `value()`, fake timers for debounce. | Async |
+| `JEST-8` | Only the edge is mocked (API or `HttpTestingController`, persistence, dialog, router, missing browser APIs); never a pure util, pipe, the unit under test, a fixture or a light child. | What not to mock |
+| `JEST-9` | Jest 30 matcher names only: `toHaveBeenCalled`, `toHaveBeenCalledWith`, `toThrow`. | Jest 30 |
+
 ## The recipe
 
 | Situation | Write | Recipe |

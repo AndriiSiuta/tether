@@ -7,6 +7,7 @@ skills:
   - tether-nx:typescript-style
   - tether-web:constitution
   - tether-web:testing-jest-spectator
+  - tether-web:tailwind-tokens
 ---
 
 Read `.claude/tether-web.md` first; where it differs from this file, it wins. If it does not exist, the defaults apply. `verify` and `paths` fall back to `.claude/tether-nx.md` when this file lacks them.
