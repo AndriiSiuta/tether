@@ -56,7 +56,7 @@ An override names one id. A rule the file does not name keeps its default. A rul
 | `DI-3` | Standalone everywhere; no `NgModule` | review |
 | `SIG-1` | `computed()` params → `resource({ params, loader })` → Promise-returning service methods; `linkedSignal` keeps the previous value | review |
 | `SIG-2` | No `toObservable`, no Subject + switchMap, no Observable-returning service, no bare signal read or `subscribe` inside `effect()` | review |
-| `SIG-3` | RxJS is for timers, DOM events and value-less event buses; `firstValueFrom` inside a service is fine | review |
+| `SIG-3` | RxJS is for timers, DOM events and value-less event buses; `firstValueFrom` inside a service is fine. A `subscribe` in a component or directive goes through `takeUntilDestroyed()`; `toSignal` is preferred where a value is read | review |
 | `SIG-4` | New state is a signal service; an existing store stays in its domain's data-access library | review |
 | `CMP-1` | A new component is standalone and `OnPush`, has the project's selector prefix and uses the new control flow | review |
 | `CMP-2` | Interfaces live in a sibling `*.model.ts`, never in a service or component file | review |
@@ -64,11 +64,15 @@ An override names one id. A rule the file does not name keeps its default. A rul
 | `COPY-1` | Every user-visible string is a translation key, present in every language file | review |
 | `TEST-1` | A co-located spec sits beside every changed behaviour; test-first is not required | review |
 | `TS-1` | Code compiles under `strict`, `strictNullChecks` included | `tsc` |
+| `DOM-1` | No layout read in an event handler, `effect()`, `computed()` or other signal path: no `getBoundingClientRect()`, `offset*`, `client*` or `scrollHeight`/`scrollTop` read, no `getComputedStyle()`. Each one forces a reflow, per keystroke or per checkbox | review |
+| `DOM-2` | Visibility is an `IntersectionObserver` (root = the scroll container) writing a `signal<boolean>`; size is a `ResizeObserver`; a breakpoint is `BreakpointObserver` from `@angular/cdk/layout` or a responsive class. Never `window.innerWidth` | review |
+| `DOM-3` | Scrolling is `element.scrollIntoView({ block, behavior })` or `container.scrollTo({ top, behavior })` with a value already known, never a `top` computed from a rect in the handler | review |
+| `DOM-4` | A measurement nothing else can give (a virtual-scroll row height, a popover the UI library does not place) runs in `afterRenderEffect` with its reads in `earlyRead`/`read` and its writes in `write`, once per render; reads and writes never share a phase | review |
 | `GUARD-1` | A library-shape spec enforces `FEAT-1`/`FEAT-2` | — |
 | `GUARD-2` | A boundary lint enforces `NX-2`/`NX-4` | — |
 | `GUARD-3` | A provider-census spec enforces `DI-1` | — |
 
-"review" means no automated check exists; the reviewer cites the id. What each guard fails on, and how to build one where the workspace lacks it: [references/guards.md](references/guards.md). The data-flow rules with a worked example: [references/signals.md](references/signals.md).
+"review" means no automated check exists; the reviewer cites the id. What each guard fails on, and how to build one where the workspace lacks it: [references/guards.md](references/guards.md). The data-flow rules with a worked example: [references/signals.md](references/signals.md). The layout rules `DOM-1`…`DOM-4` with before and after code, and how a spec covers them in jsdom: [references/dom-layout.md](references/dom-layout.md).
 
 ### Placement in practice
 
@@ -106,4 +110,5 @@ An override names one id. A rule the file does not name keeps its default. A rul
 - The library's environment read by importing the app's environment file; a library injects a token the app provides (`NX-2`).
 - `toObservable`, a Subject + switchMap pipeline or an Observable-returning service in new code (`SIG-2`).
 - A comment or JSDoc on new code (`CMP-3`), or an interface inside a service file (`CMP-2`).
+- A scroll spy that calls `getBoundingClientRect()` on every section in a `scroll` handler, or a layout switch on `window.innerWidth` (`DOM-1`, `DOM-2`).
 - A lint rule silenced instead of the file fixed.

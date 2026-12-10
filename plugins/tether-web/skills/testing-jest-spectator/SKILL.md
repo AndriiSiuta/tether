@@ -26,6 +26,8 @@ A reviewer cites these ids; a project replaces one with an `overrides:` line in 
 | `JEST-7` | Async is settled the way its table row says before it is asserted: `TestBed.tick()` for effects and signal-fed `rxMethod`, `whenStable()` before a resource's `value()`, fake timers for debounce. | Async |
 | `JEST-8` | Only the edge is mocked (API or `HttpTestingController`, persistence, dialog, router, missing browser APIs); never a pure util, pipe, the unit under test, a fixture or a light child. | What not to mock |
 | `JEST-9` | Jest 30 matcher names only: `toHaveBeenCalled`, `toHaveBeenCalledWith`, `toThrow`. | Jest 30 |
+| `JEST-10` | Each spec has one `setup()` that every test calls and that builds the subject and fresh mocks (SIFERS); no `let` at `describe` level, no mock shared between tests. `beforeEach` and `afterEach` set up the test environment only (fake timers, `HttpTestingController.verify()`), never the subject. | The recipe, recipes §2 and §8 |
+| `JEST-11` | jsdom has no layout, `IntersectionObserver`, `ResizeObserver` or `Element.scroll*`: `setup()` stubs the observer and keeps its callback so the test can flip visibility or size, stubs the scroll method as `jest.fn()`, and the test asserts the call, never a pixel value. | recipes §11 |
 
 ## The recipe
 
@@ -38,6 +40,8 @@ A reviewer cites these ids; a project replaces one with an `overrides:` line in 
 | A signal store | `TestBed.configureTestingModule({ providers: [InvoiceStore, { provide: INVOICES_API, useValue: api }] })`, `TestBed.inject(InvoiceStore)`. Provide every token the store injects (API, persistence) with a stub; the store itself is real. | §6 |
 | Querying, asserting | `spectator.query(byTestId('order-total'))`; every asserted node carries a `data-testid`, never a CSS class, tag path or `queryAll` index. Spectator's `toHaveText`, `toHaveClass`, `toExist`. | §2 |
 | An output, a user action | `spectator.component.cancelled.subscribe(emitted)`, then `spectator.click(byTestId('cancel'))` or `spectator.typeInElement('ACME-7', byTestId('search'))`; Spectator runs change detection after each. | §2 |
+| Building the subject | One `setup(overrides)` per spec, called at the top of every `it`, returning the subject and its fresh mocks: `const { spectator, api } = setup();`. No describe-level `let`, no subject built in `beforeEach`. | §2, §8 |
+| A browser API jsdom lacks | Stub it in `setup()`: an `IntersectionObserver` class that keeps its callback, `Element.prototype.scrollIntoView = jest.fn()`; flip visibility by calling the kept callback, assert the scroll call's arguments. | §11 |
 | Data | A fixture function from the owning lib's `testing/` file, `orderItem(overrides)`, exported through its barrel and overridden by spread: `orderItem({ lines: [] })`. No object literal rebuilt per spec, no shared mutable `beforeEach` state. | §1 |
 
 ## Unknown elements and the child-import rule
@@ -77,6 +81,7 @@ The alias matchers are gone: write `toHaveBeenCalled`, `toHaveBeenCalledWith`, `
 ## Before you report a task done
 
 - Every changed behaviour has an `it` that fails without the change.
+- Every `it` starts from `setup()`; nothing it reads was built by another test.
 - No `NO_ERRORS_SCHEMA`, `CUSTOM_ELEMENTS_SCHEMA` or `as any` in a spec; no Arrange/Act/Assert comments.
 
 ## Common mistakes

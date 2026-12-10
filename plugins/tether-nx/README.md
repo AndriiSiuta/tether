@@ -100,7 +100,7 @@ The four vendored skills keep their upstream `LICENSE` files. Their sources, pin
 
 ## Rule ids
 
-The rule ids (`NX-*`, `FEAT-*`, `DI-*`, `SIG-*`, `CMP-*`, `COPY-1`, `TEST-1`, `TS-1`, `GUARD-*`) and what each one says are in the `angular-nx-conventions` skill, [`skills/angular-nx-conventions/SKILL.md`](skills/angular-nx-conventions/SKILL.md). `TS-2`…`TS-12` are the rows of the `typescript-style` recipe, in [`skills/typescript-style/SKILL.md`](skills/typescript-style/SKILL.md). The `GUARD-*` rules describe the checks a workspace should add so that the layout rules are enforced by tests and lint, not by review alone.
+The rule ids (`NX-*`, `FEAT-*`, `DI-*`, `SIG-*`, `CMP-*`, `COPY-1`, `TEST-1`, `TS-1`, `DOM-*`, `GUARD-*`) and what each one says are in the `angular-nx-conventions` skill, [`skills/angular-nx-conventions/SKILL.md`](skills/angular-nx-conventions/SKILL.md). `TS-2`…`TS-12` are the rows of the `typescript-style` recipe, in [`skills/typescript-style/SKILL.md`](skills/typescript-style/SKILL.md). The `GUARD-*` rules describe the checks a workspace should add so that the layout rules are enforced by tests and lint, not by review alone.
 
 ## Recommended
 

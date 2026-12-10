@@ -14,6 +14,7 @@ Imports are left out: Spectator's helpers (`createComponentFactory`, `createHost
 - §8 [HTTP at the boundary](#8-http-at-the-boundary)
 - §9 [A debounced search](#9-a-debounced-search)
 - §10 [A dialog and a navigation](#10-a-dialog-and-a-navigation)
+- §11 [Visibility and scrolling in jsdom](#11-visibility-and-scrolling-in-jsdom)
 
 ## 1. A fixture file
 
@@ -207,16 +208,18 @@ it('loads the order for the selected id', async () => {
 ## 8. HTTP at the boundary
 
 ```ts
-beforeEach(() => {
+function setup() {
   TestBed.configureTestingModule({ providers: [OrdersApi, provideHttpClient(), provideHttpClientTesting()] });
-});
+  return { api: TestBed.inject(OrdersApi), http: TestBed.inject(HttpTestingController) };
+}
 
 afterEach(() => TestBed.inject(HttpTestingController).verify());
 
 it('requests the open orders', async () => {
-  const pending = firstValueFrom(TestBed.inject(OrdersApi).open());
+  const { api, http } = setup();
+  const pending = firstValueFrom(api.open());
 
-  TestBed.inject(HttpTestingController).expectOne('/api/orders?status=open').flush([orderItem()]);
+  http.expectOne('/api/orders?status=open').flush([orderItem()]);
 
   expect(await pending).toEqual([orderItem()]);
 });
@@ -256,5 +259,43 @@ it('opens the invoice after confirming', () => {
   spectator.click(byTestId('order-invoice'));
 
   expect(navigate).toHaveBeenCalledWith(['/invoices', 'ACME-1001']);
+});
+```
+
+## 11. Visibility and scrolling in jsdom
+
+jsdom lays nothing out: `getBoundingClientRect()` returns zeros, and `IntersectionObserver` and `scrollIntoView` do not exist. The spec stubs them in `setup()`, drives visibility through the kept callback and asserts the call.
+
+```ts
+function setup() {
+  const observed: { callback?: IntersectionObserverCallback } = {};
+  window.IntersectionObserver = jest.fn((callback: IntersectionObserverCallback) => {
+    observed.callback = callback;
+    return { observe: jest.fn(), unobserve: jest.fn(), disconnect: jest.fn() };
+  }) as unknown as typeof IntersectionObserver;
+  const scrollIntoView = jest.fn();
+  Element.prototype.scrollIntoView = scrollIntoView;
+
+  const spectator = createComponent();
+  const setVisible = (isIntersecting: boolean) =>
+    observed.callback?.([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver);
+  return { spectator, setVisible, scrollIntoView };
+}
+
+it('marks the summary section active once it scrolls into view', () => {
+  const { spectator, setVisible } = setup();
+
+  setVisible(true);
+  spectator.detectChanges();
+
+  expect(spectator.query(byTestId('nav-summary'))).toHaveClass('is-active');
+});
+
+it('scrolls to the section the nav names', () => {
+  const { spectator, scrollIntoView } = setup();
+
+  spectator.click(byTestId('nav-summary'));
+
+  expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start', behavior: 'smooth' });
 });
 ```
