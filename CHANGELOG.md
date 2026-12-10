@@ -2,6 +2,13 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## v0.8.1
+
+### tether-web 0.5.1
+- `tailwind-tokens` adds `TW-11`: one class per property for a state. A fixed colour class next to a conditional one on the same element (`class="text-ui-high-emphasis" [class.text-ui-error]="invalid"`) resolves by stylesheet order, so the error colour can lose and never show. A real restyle shipped this bug, and its e2e suite was the only thing that noticed. The conventions-reviewer now checks `TW-1`…`TW-11`.
+- `testing-playwright-e2e` adds `E2E-7`: assert a state by what defines it (`aria-invalid`, the message, `toBeDisabled()`, the component's state class). Compare a computed colour only when the colour is the requirement, and then against one constant named after the design token. Literal `rgb(...)` values copied into specs broke on that same restyle.
+- New eval case `conventions-reviewer-flags-colour-clash` (tag `rules`) replays the bug; it passed 3 of 3 runs.
+
 ## v0.8.0
 
 ### tether-nx 0.5.0

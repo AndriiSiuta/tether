@@ -13,7 +13,7 @@ A design frame gives pixels at one viewport; the template gives tokens and flow.
 
 ## The recipe
 
-Each row is a rule with an id, `TW-1` to `TW-10`; a reviewer cites the id, and a project replaces a row with an `overrides:` line in `.claude/tether-nx.md`, where every rule override lives. `TW-3` and `TW-4` are `CON-6` written for Tailwind: where the project's constitution carries `CON-6`, a reviewer writes one row citing both.
+Each row is a rule with an id, `TW-1` to `TW-11`; a reviewer cites the id, and a project replaces a row with an `overrides:` line in `.claude/tether-nx.md`, where every rule override lives. `TW-3` and `TW-4` are `CON-6` written for Tailwind: where the project's constitution carries `CON-6`, a reviewer writes one row citing both.
 
 | Id | Situation | Write | Not |
 |---|---|---|---|
@@ -27,6 +27,7 @@ Each row is a rule with an id, `TW-1` to `TW-10`; a reviewer cites the id, and a
 | `TW-8` | An icon | `size-*` on the icon host: `class="flex size-5 shrink-0"`; an inline SVG inside fills it (`[&>svg]:size-full`) | `w-5 h-5` pairs, `width`/`height` attributes on the SVG |
 | `TW-9` | A value with no token | An arbitrary value (`rounded-[10px]`, `text-[28px]`) only when no token is close **and** a sibling library already uses the same value | a new arbitrary value per screen |
 | `TW-10` | A one-off style | A utility class in the template | a component `.scss` rule a utility can express |
+| `TW-11` | A state that changes a colour, size or other property (error, selected, disabled) | One class per property at a time: bind both sides (`[class.text-ui-error]="invalid"` and `[class.text-ui-high-emphasis]="!invalid"`) or one `[ngClass]`/`[class]` expression that picks one. Two utilities for the same property on one element resolve by their order in the generated stylesheet, not in the `class` attribute, so the state class can silently lose. | `class="text-ui-high-emphasis" [class.text-ui-error]="invalid"`, an error state that never shows |
 
 ## Before and after
 
