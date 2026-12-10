@@ -75,6 +75,10 @@ Consequence: a standalone component under test must list every child component, 
 
 Mock only the edge: the API service or `HttpTestingController`, persistence tokens, the dialog service (a spy returning the closed result), `Router.navigate` (a spy over `provideRouter([])`), browser APIs the test environment lacks. The dialog and the navigation: recipes §10.
 
+## Vitest
+
+New projects on Angular 21 and later default to Vitest (angular.dev/guide/testing), and TestBed runs zoneless by default. Every rule here holds with Vitest's names: `vi.fn`, `vi.spyOn`, `vi.useFakeTimers`; import Spectator from the entry point its README names for Vitest. `JEST-9` applies to Jest only. Prefer `await fixture.whenStable()` and real async over `fakeAsync`, which needs zone.js (`tether-nx:ng-zoneless` `ZL-6`).
+
 ## Jest 30
 
 The alias matchers are gone: write `toHaveBeenCalled`, `toHaveBeenCalledWith`, `toThrow`, never `toBeCalled`, `lastCalledWith`, `toThrowError`. One file: `npx nx test <project> --testFile <path>`; a task: the rules file's `verify`.

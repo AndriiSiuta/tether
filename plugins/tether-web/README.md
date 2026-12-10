@@ -134,6 +134,7 @@ Skills are referenced as `tether-web:<skill>`.
 | `tailwind-tokens` | Tailwind 3 classes: scale tokens over arbitrary values, colour tokens by name, no fixed width or height on a layout box, two-column frames, when an arbitrary value is allowed; rule ids `TW-1`…`TW-10`. | original |
 | `ui-check-playwright-cli` | How the ui-checker drives `playwright-cli`: the `UI:` line grammar, `scripts/ui-check.sh` for one text check with a screenshot, and what to do when an assertion fails. | original |
 | `writing-review-comments` | Turning reviewer findings into pull request comments for a person: thanks, the rule id, the reason from the constitution's `references/why.md`, a concrete suggestion, a summary comment, and drafts shown to the owner before anything is posted. | original |
+| `testing-playwright-e2e` | End-to-end tests with Playwright in an Nx e2e project: user-facing locators, web-first assertions, isolated tests with a setup-project login, stubbed third parties, fixtures, CI on affected apps; rules `E2E-1`…`E2E-6`. | original |
 | `fixing-bugs` | A defect rather than a feature: reproduce it, a bug brief (a one-task plan with `D1` as the behaviour after the fix) instead of a spec, the red test at the layer of the cause, the smallest fix, and the follow-ups for siblings with the same cause. | original |
 | `syncing-docs` | Checking specs, plans, ADRs, the rules files and the follow-ups register against the code at the end of a branch. | original |
 
