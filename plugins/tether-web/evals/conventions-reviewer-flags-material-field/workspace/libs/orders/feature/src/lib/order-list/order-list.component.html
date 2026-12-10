@@ -1,0 +1,7 @@
+<h1>{{ 'orders.orderList.title' | translate }}</h1>
+<p>{{ 'orders.orderList.openTotal' | translate: { total: openTotal() } }}</p>
+@if (orders.hasValue()) {
+  @for (order of orders.value(); track order.id) {
+    <div>{{ order.id }} {{ order.status }}</div>
+  }
+}

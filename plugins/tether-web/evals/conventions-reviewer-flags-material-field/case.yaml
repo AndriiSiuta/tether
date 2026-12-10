@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: conventions-reviewer-flags-material-field
+context:
+  add_dirs: [workspace]

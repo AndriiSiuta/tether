@@ -22,7 +22,7 @@ claude plugin install tether@tether --scope local
 From GitHub, pinned to a tag:
 
 ```
-claude plugin marketplace add AndriiSiuta/tether#v0.8.2
+claude plugin marketplace add AndriiSiuta/tether#v0.9.0
 claude plugin install tether@tether --scope local
 ```
 

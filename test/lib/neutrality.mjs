@@ -24,6 +24,8 @@ export const ALLOWED_SCOPES = new Set([
   'playwright',
   'ngneat',
   'react-navigation',
+  'react-native-async-storage',
+  'reduxjs',
   'angular-architects',
   'org',
 ]);
