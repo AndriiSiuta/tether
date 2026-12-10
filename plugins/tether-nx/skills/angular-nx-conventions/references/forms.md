@@ -1,4 +1,4 @@
-# Forms (`FORM-1`…`FORM-4`)
+# Forms (`FORM-1`…`FORM-5`)
 
 A typed reactive form, its validators as pure functions, errors a screen reader announces, and one mapper between the form and the request.
 
@@ -88,3 +88,49 @@ submit(): void {
 ## In a spec
 
 Drive the form through the DOM: `spectator.typeInElement('', byTestId('order-reference'))`, `spectator.blur(...)`, `spectator.click(byTestId('order-note-submit'))`, then assert the error text by `data-testid` and that the store method was not called.
+
+## Signal Forms (`FORM-5`)
+
+Only where the rules file's `facts` choose them. Check the installed Angular version's guide first: angular.dev's comparison page lists Signal Forms as stable from v22, and its overview requires v21 or later.
+
+```ts
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormField, FormRoot, form, maxLength, required, submit } from '@angular/forms/signals';
+
+interface OrderNoteDraft {
+  reference: string;
+  note: string;
+}
+
+@Component({
+  selector: 'org-order-note-form',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FormField, FormRoot],
+  template: `
+    <form [formRoot]="noteForm" (submit)="save($event)">
+      <label for="order-reference">Reference</label>
+      <input id="order-reference" data-testid="order-reference" [formField]="noteForm.reference" />
+      @if (noteForm.reference().touched() && noteForm.reference().errors().length) {
+        <p data-testid="order-reference-error">{{ noteForm.reference().errors()[0].message }}</p>
+      }
+      <button data-testid="order-note-submit" [disabled]="noteForm().submitting()">Save</button>
+    </form>
+  `,
+})
+export class OrderNoteFormComponent {
+  private readonly store = inject(OrderNotesStore);
+  private readonly draft = signal<OrderNoteDraft>({ reference: '', note: '' });
+
+  readonly noteForm = form(this.draft, (path) => {
+    required(path.reference, { message: 'Reference is required' });
+    maxLength(path.note, 500, { message: 'Note is too long' });
+  });
+
+  save(event: Event): void {
+    event.preventDefault();
+    void submit(this.noteForm, async (value) => this.store.addNote(toOrderNoteRequest(value())));
+  }
+}
+```
+
+The rules sit in the schema, not the template; the error shows once the field is touched, and `submit` marks every field touched and skips the action while the form is invalid, which is `FORM-4`'s contract. Exact signatures (`maxLength`'s arguments, `submit`'s callback) change between versions: read them from the installed version's API reference before copying.

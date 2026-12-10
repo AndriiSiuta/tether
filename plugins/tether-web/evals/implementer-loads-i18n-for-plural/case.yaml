@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: implementer-loads-i18n-for-plural
+# Run with --scaffold: scaffold.sh stages the fixture in the run's working directory.
+context:
+  scaffold_script: scaffold.sh

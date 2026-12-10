@@ -2,7 +2,7 @@
 
 A Claude Code plugin with the workflow for a web front end: ten agents and the process skills they preload, which take a ticket from investigation to an open pull request. The order is investigator → spec-writer → planner → plan-validator → implementers in waves → code-reviewer on every task, conventions-reviewer on a new shape → ui-checker → syncing-docs → pr-creator. Every handoff is a file or a fixed report shape: a spec with numbered decisions, a plan whose tasks carry `touches:`, `conflicts_with:`, `spec:` and `checks:` fields, implementer reports with fixed labels and the failing test that came first, and reviewer tables that end on a verdict line. The Angular and Nx rules the agents apply come from `tether-nx`; this plugin holds the process.
 
-> **Status: 0.5.1, early.** The agents come from a production Angular/Nx workspace and have not yet been verified on other repositories. Expect wording and report-format changes. Please open an issue when a step does not fit your workflow.
+> **Status: 0.6.0, early.** The agents come from a production Angular/Nx workspace and have not yet been verified on other repositories. Expect wording and report-format changes. Please open an issue when a step does not fit your workflow.
 
 ## Install
 
@@ -17,7 +17,7 @@ claude plugin install tether-web@tether --scope local
 From GitHub, pinned to a tag:
 
 ```
-claude plugin marketplace add AndriiSiuta/tether#v0.8.1
+claude plugin marketplace add AndriiSiuta/tether#v0.9.0
 claude plugin install tether-nx@tether --scope local
 claude plugin install tether-web@tether --scope local
 ```
@@ -86,6 +86,30 @@ facts:
 
 The rule overrides (`overrides:`), the library alias and the i18n files stay in `.claude/tether-nx.md`; see the `tether-nx` README.
 
+
+## Team setup
+
+Teammates get the same agents and rules when the project, not each person, carries them:
+
+1. **Commit the rules**: `.claude/tether-web.md`, `.claude/tether-nx.md` and the constitution file. Write every fact in role terms ("the ticket owner answers the open questions", "a reviewer"), never a person's name or a personal preference; dated rulings keep the date and the decision, not who made it.
+2. **Commit the plugin pin**: in `.claude/settings.json`, an `extraKnownMarketplaces` entry for `AndriiSiuta/tether` with `ref` set to a release tag, and `enabledPlugins` with `tether-nx@tether` and `tether-web@tether` set to `true`. Claude Code offers the install when a teammate trusts the folder, and an upgrade is one reviewed change to `ref` (the root README's Upgrade section covers the rest).
+3. **Keep the personal parts local**: your model choices, review-depth habits and anything about how you work go in `CLAUDE.local.md` and `.claude/settings.local.json`, both git-ignored.
+4. **Decide where specs live**: committed `paths.specs` (and ADRs) review the decisions with the code and keep their history; plans and run reports are usually local. Whatever stays local goes in `harness.json`'s `localOnlyPaths`, so the `pr-creator` refuses a branch that touches it, and in each clone's `.git/info/exclude`, which git does not share.
+
+A team rules file starts from the template above with only project facts in it:
+
+```markdown
+# Project rules (tether-web)
+tracker: jira
+pr: ado
+verify: npm run verify -- --base {base}
+paths: { specs: docs/specs, plans: docs/plans, reports: docs/reports, followUps: docs/follow-ups.md }
+facts:
+  - Specs are `docs/specs/YYYY-MM-DD-<ticket>-<slug>.md` and are committed with the change.
+  - The ticket owner answers a spec's open questions; the spec quotes the answer with its date.
+  - Commits are `type(<ticket>): <imperative summary>` with a body.
+```
+
 ## Agents
 
 Agents are dispatched with the Agent tool as `tether-web:<agent>`.
@@ -131,7 +155,7 @@ Skills are referenced as `tether-web:<skill>`.
 | `drawing-architecture-diagrams` | A context, container, flow, sequence or entity-relationship diagram for a spec, ADR or README. | moved from `tether-nx` |
 | `constitution` | The non-negotiables a project will not relitigate, each with an id `CON-<n>`: where they live, how the planner, validator, implementers and reviewers apply them, and a default set in `references/default-constitution.md`. | original |
 | `testing-jest-spectator` | Jest specs with Spectator for components, services, stores, pipes and utils: factories, `data-testid` queries, fixtures by spread, stores through `TestBed`, `rxMethod` and `resource` in tests, what not to mock; rule ids `JEST-1`…`JEST-12`; recipes in `references/recipes.md`. | original |
-| `tailwind-tokens` | Tailwind 3 classes: scale tokens over arbitrary values, colour tokens by name, no fixed width or height on a layout box, two-column frames, when an arbitrary value is allowed, one class per property for a state; rule ids `TW-1`…`TW-11`. | original |
+| `tailwind-tokens` | Tailwind 3 and 4 classes: scale tokens over arbitrary values, colour tokens by name, no fixed width or height on a layout box, two-column frames, when an arbitrary value is allowed, one class per property for a state; rule ids `TW-1`…`TW-11`. | original |
 | `ui-check-playwright-cli` | How the ui-checker drives `playwright-cli`: the `UI:` line grammar, `scripts/ui-check.sh` for one text check with a screenshot, and what to do when an assertion fails. | original |
 | `writing-review-comments` | Turning reviewer findings into pull request comments for a person: thanks, the rule id, the reason from the constitution's `references/why.md`, a concrete suggestion, a summary comment, and drafts shown to the owner before anything is posted. | original |
 | `testing-playwright-e2e` | End-to-end tests with Playwright in an Nx e2e project: user-facing locators, web-first assertions, isolated tests with a setup-project login, stubbed third parties, fixtures, CI on affected apps, states asserted by what defines them rather than a copied colour; rules `E2E-1`…`E2E-7`. | original |
@@ -142,7 +166,7 @@ No skill in 0.3.0 is vendored, so the plugin carries no third-party licence file
 
 ## Evals
 
-Nineteen cases under [`evals/`](evals/), in Claude Code's `claude plugin eval` format (a `prompt.md`, a `case.yaml` and `graders/*.md` per case). Each case dispatches one agent against a small fixture workspace in the case's `workspace/` folder, over a neutral orders domain, and grades the result mostly with free regex and tool checks:
+Twenty-eight cases under [`evals/`](evals/), in Claude Code's `claude plugin eval` format (a `prompt.md`, a `case.yaml` and `graders/*.md` per case). Each case dispatches one agent against a small fixture workspace in the case's `workspace/` folder, over a neutral orders domain, and grades the result mostly with free regex and tool checks:
 
 | Case | Checks |
 |---|---|
@@ -165,6 +189,15 @@ Nineteen cases under [`evals/`](evals/), in Claude Code's `claude plugin eval` f
 | `conventions-reviewer-flags-zone-onstable` | `NgZone.onStable` in a zoneless workspace gets a `ZL-2` row `fail`; the reviewer must load `ng-zoneless` on its own. |
 | `conventions-reviewer-flags-plural-in-code` | A plural chosen with a ternary gets an `I18N-3` row `fail`; the reviewer must load `ng-i18n` on its own. |
 | `conventions-reviewer-flags-colour-clash` | A title with `text-ui-high-emphasis` and a conditional `[class.text-ui-error]` on the same element gets a `TW-11` row `fail`: the error colour can lose in the stylesheet and never show. Passed 3 of 3 runs. |
+| `conventions-reviewer-flags-ssr-browser-global` | A root service that reads `localStorage` in a field initializer, in a workspace with `@angular/ssr`, gets an `SSR-1` row `fail`; the reviewer must load `ng-ssr-hydration` on its own. |
+| `conventions-reviewer-flags-upgrade-mixed-commit` | An Angular version bump with a hand-written signal-input conversion in the same commit gets a `UPG-3` row `fail`. |
+| `conventions-reviewer-flags-e2e-literal-colour` | A Playwright spec that asserts an invalid field by a literal `rgb(...)` colour gets an `E2E-7` row `fail`. |
+| `conventions-reviewer-flags-primeng-restyle` | A PrimeNG button restyled with `::ng-deep` and `!important` gets a `PNG-3` row `fail`. |
+| `conventions-reviewer-flags-material-field` | A `mat-form-field` with a placeholder and no `mat-label`, and its error outside `mat-error`, gets a `MAT-3` row `fail`. |
+| `conventions-reviewer-flags-non-exhaustive-switch` | A `switch` over a status union with a `default` that hides the missing case gets a `TS-10` row `fail`. |
+| `conventions-reviewer-passes-clean-state-template` | The clean counterpart of the TW-11 and I18N cases: an ICU plural in the template and a state class bound on both sides get no `fail` row and `Verdict: pass`. Tag `clean`. |
+| `implementer-loads-i18n-for-plural` | A brief for "1 open order" / "N open orders" makes the implementer load `ng-i18n` with the Skill tool (a trace regex on the Skill call). Tag `skills`; needs `--scaffold`. |
+| `implementer-loads-e2e-skill` | A brief for a Playwright spec makes the implementer load `testing-playwright-e2e`. Tag `skills`; needs `--scaffold`. |
 
 Every case declares `plugins: ["../..", "../../../tether-nx"]`, because the agents preload `tether-nx` skills and an eval session loads nothing that is not named by the case. A case may only load plugins under the directory the command runs against, so run the suite from the repository root: `claude plugin eval . --eval-dir plugins/tether-web/evals --ablation none --scaffold --allow-tools Write --no-publish`. Each case that checks a failure has a `clean` counterpart: without it, an agent that always answers `fail` or `Revise` would pass the suite. The three conventions-reviewer cases carry the change inline in the brief and need no fixture read. The other cases stage their fixture in the run's working directory with a `scaffold_script`, because the runner grants reads on an `add_dirs` folder but never tells the agent its path; run them with `--scaffold`.
 
@@ -174,7 +207,9 @@ Every run is a real model call on your account. From the repository root, a chea
 claude plugin eval plugins/tether-web --ablation none --runs 1 --no-publish --scaffold --allow-tools Write
 ```
 
-Add `--tag smoke` for the eight read-only cases (the reviewers, the implementer and the validator, with the clean counterparts), `--tag clean` for the three clean cases alone, `--tag rules` for the eight rule-family cases, `--tag planner` for the two planner cases, or `--case <name>` for one case. Drop `--ablation none --runs 1` for the default three runs with and without the plugin, which reports what the plugin adds. Results go to `evals/results/`, which is git-ignored. The first run asks you to trust the directory.
+Add `--tag smoke` for the eight read-only cases (the reviewers, the implementer and the validator, with the clean counterparts), `--tag clean` for the four clean cases alone, `--tag rules` for the fourteen rule-family cases and their clean counterpart, `--tag skills` for the two implementer skill-loading cases, `--tag planner` for the two planner cases, or `--case <name>` for one case. Drop `--ablation none --runs 1` for the default three runs with and without the plugin, which reports what the plugin adds. Results go to `evals/results/`, which is git-ignored. The first run asks you to trust the directory.
+
+Measured on 2026-12-10, 3 runs per case: every `rules` and `skills` case passed 3 of 3 except `passes-clean-state-template`, which passed 5 of 6 after its fixture gained the `tailwind.config.js` tokens (2 of 3 before); its failing run's trace was not kept, so treat a single fail there as noise until it repeats. `implementer-loads-i18n-for-plural` passed 1 of 3 while the implementer called its preloaded skills "the whole rule set", and 3 of 3 once it was told to check the triggers before writing code. `plural-in-code` passed only after the reviewer's trigger for `ng-i18n` was made concrete; with "when it touches copy", it failed 3 of 3 and reported the plural under `COPY-1`. The `smoke` cases passed together on every single-run pass that day; their per-case rates are not measured yet.
 
 ## Tests
 

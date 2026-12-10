@@ -19,7 +19,7 @@ A Claude Code plugin marketplace with five plugins.
 From the project directory:
 
 ```
-claude plugin marketplace add AndriiSiuta/tether#v0.8.1
+claude plugin marketplace add AndriiSiuta/tether#v0.9.0
 claude plugin install tether@tether --scope local
 claude plugin install tether-nx@tether --scope local
 claude plugin install tether-web@tether --scope local
@@ -28,6 +28,17 @@ claude plugin install tether-web@tether --scope local
 `tether` and `tether-nx` each work alone; `tether-web` needs `tether-nx`, and works best with the `nx` plugin from the `nx-claude-plugins` marketplace beside it. Each plugin's README covers its configuration. Requirements: Claude Code with plugin support, Node 24 and git; the optional parts (telemetry, metrics, backup) list their own tools in the tether README.
 
 **Platforms:** tested on Linux; macOS and Windows are untested. The hooks need Node 24, the Prettier hook also needs `python3`, and telemetry needs Docker.
+
+## Upgrade
+
+Each release is a git tag, so an upgrade moves the pin to the new tag and then updates each install. With `<tag>` the new tag (for example `v0.8.1`):
+
+1. If your user or managed settings pin tether under `extraKnownMarketplaces` (`"source": { "source": "github", "repo": "AndriiSiuta/tether", "ref": "..." }`), set `ref` to `<tag>` first. Otherwise the next step fails with "its source doesn't match its extraKnownMarketplaces entry".
+2. Refresh the marketplace: `claude plugin marketplace update tether`. If it answers "Marketplace 'tether' not found" (in our tests, Claude Code dropped it after the pin changed), add it again: `claude plugin marketplace add AndriiSiuta/tether#<tag>`.
+3. Update the plugins, from each project directory that has its own install: `claude plugin update tether-web@tether --scope local`, and the same for `tether-nx` and `tether`. Add `--scope user` for user-wide installs. An update reaches only the scope and project it runs in, so a project you skip stays on the old version.
+4. Restart Claude Code; plugins load at startup.
+
+`~/.claude/plugins/installed_plugins.json` lists every install with its scope, project and version. If an old project install will not update, uninstall it from that project directory (`claude plugin uninstall <plugin>@tether --scope local`, `tether-web` before `tether-nx`), and the user-wide install takes over.
 
 ## Context cost
 

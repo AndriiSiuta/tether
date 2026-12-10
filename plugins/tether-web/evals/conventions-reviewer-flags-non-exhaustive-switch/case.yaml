@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: conventions-reviewer-flags-non-exhaustive-switch
+context:
+  add_dirs: [workspace]

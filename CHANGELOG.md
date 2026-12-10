@@ -2,6 +2,30 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## v0.9.0
+
+### tether-nx 0.6.0
+- `FORM-5`: Signal Forms where the rules file chooses them (schema rules, `[formField]`, `[formRoot]`, `submit()`), with a worked example; `FORM-1` no longer calls them experimental (angular.dev lists them stable from v22).
+
+### tether-web 0.6.0
+- `conventions-reviewer` and `implementer` load every on-demand skill (zoneless, SSR, upgrade, PrimeNG, Material, e2e) on concrete triggers: imports, APIs and files, not areas.
+- `implementer` checks the triggers before it writes code; it no longer calls its preloaded skills the whole rule set. Its `ng-i18n` load went from 1 of 3 runs to 3 of 3.
+- `tailwind-tokens`: Tailwind 4 (`@theme`, `@config`, the renamed utilities, `npx @tailwindcss/upgrade`); `TW-11` covers class strings built in TypeScript, and the reviewer checks them.
+- `testing-jest-spectator`: `references/vitest.md` with the Jest-to-Vitest mapping and a spec on `@ngneat/spectator/vitest` (published from 19.6).
+- `testing-playwright-e2e`: a standalone suite run against a deployed environment, and the `@nx/playwright` configuration options read from the 24.1 schema.
+- README: Team setup, with a team rules file template.
+- Nine new eval cases: six rule cases (`SSR-1`, `UPG-3`, `E2E-7`, `PNG-3`, `MAT-3`, `TS-10`), a clean counterpart and two implementer skill-loading cases. Pass rates are in the README.
+
+### tether-mobile 0.1.1
+- The first two eval cases (`STATE-5` and a clean component), both 3 of 3.
+
+### Folded in from the unreleased v0.8.2
+- `conventions-reviewer` and `implementer` load `tether-nx:ng-i18n` on concrete triggers: a translation key or pipe, `$localize`, an `i18n` attribute, a count shown with a singular or plural word, or a date, number or currency shown to the user. "When it touches copy" was too vague. The reviewer filed a ternary plural under `COPY-1`, never loaded the skill, and the `plural-in-code` case failed 3 of 3. It now passes 3 of 3.
+- README: measured pass rates. All eight `rules` cases passed 3 of 3.
+
+### Repository
+- README: new Upgrade section. It covers moving the `extraKnownMarketplaces` pin first, adding the marketplace again when Claude Code drops it after the pin changes, updating every scope and project install, and removing a project install that will not update.
+
 ## v0.8.1
 
 ### tether-web 0.5.1

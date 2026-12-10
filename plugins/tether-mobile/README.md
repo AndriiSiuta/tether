@@ -2,7 +2,7 @@
 
 A Claude Code plugin with the workflow for a React Native app: nine agents and the process skills they preload, which take a ticket from investigation to an open pull request. The order is investigator → spec-writer → planner → plan-validator → implementers in waves → code-reviewer on every task, conventions-reviewer on a new shape → the owner's click-through on a device → syncing-docs → pr-creator. Every handoff is a file or a fixed report shape: a spec with numbered decisions, a plan whose tasks carry `touches:`, `conflicts_with:`, `spec:` and `checks:` fields, implementer reports with fixed labels and the failing test that came first, and reviewer tables that end on a verdict line. The React Native rules the agents apply come from `tether-rn`; this plugin holds the process.
 
-> **Status: 0.1.0, new.** The process is the one `tether-web` uses, with the stack-specific agents rewritten for React Native. It has not yet been through a full run on a mobile repository. Expect wording and report-format changes. Please open an issue when a step does not fit your workflow.
+> **Status: 0.1.1, new.** The process is the one `tether-web` uses, with the stack-specific agents rewritten for React Native. It has not yet been through a full run on a mobile repository. Expect wording and report-format changes. Please open an issue when a step does not fit your workflow.
 
 ## What differs from tether-web
 
@@ -124,7 +124,14 @@ The process skills are copies of the `tether-web` ones with the rules-file sente
 
 ## Evals
 
-None yet. The `tether-web` cases run against Angular fixtures and do not carry over; the first cases to port are the two reviewer cases, which carry their change inline.
+Two cases under [`evals/`](evals/), in the `tether-web` format, over a small bare React Native fixture:
+
+| Case | Checks |
+|---|---|
+| `conventions-reviewer-flags-token-in-plain-storage` | A session saved to `AsyncStorage` when the app has a secure-storage wrapper gets a `STATE-5` row `fail` and `Verdict: fail`. |
+| `conventions-reviewer-passes-clean-component` | A typed pill component with tokens, an accessibility label, a `testID` and its test gets no `fail` row and `Verdict: pass`. |
+
+Run them from the repository root: `claude plugin eval . --eval-dir plugins/tether-mobile/evals --ablation none --runs 3 --no-publish`. Measured on 2026-12-10: both passed 3 of 3.
 
 ## Tests
 
