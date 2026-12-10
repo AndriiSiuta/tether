@@ -16,7 +16,7 @@ A project describes itself in `.claude/tether-nx.md`. Without the file, the defa
 | Key | Holds | Default |
 |---|---|---|
 | `alias` | The import prefix of the workspace's libraries | `@org/` |
-| `ui` | The component library new screens use | Angular Material |
+| `ui` | The component library new screens use; its skill is `ng-material` or `ng-primeng` | Angular Material |
 | `state` | The state approach for new code | signal services (`SIG-4`) |
 | `i18n` | The translation library and the language files | the ngx-translate pipe; every file under `assets/i18n/` |
 | `verify` | The one command that proves a task; `{base}` becomes the task's base commit | `npx nx affected -t lint test build --base={base}` |

@@ -43,5 +43,7 @@ ng-signalstore.
 Modified: the folder renamed; the frontmatter name and description
 rewritten as a trigger, and the tags and globs keys dropped; a one-line
 pointer to the project rules file added after the first heading; the Links
-and Install sections replaced by a link to AGENTS.md. AGENTS.md is included
+and Install sections replaced by a link to AGENTS.md; a section "Rules
+this plugin adds" (PNG-1 to PNG-8) appended, original to tether-nx, and the
+description extended to trigger on it. AGENTS.md is included
 unchanged.

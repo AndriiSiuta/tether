@@ -1,6 +1,6 @@
 # tether-nx
 
-A Claude Code plugin of rules for Angular and Nx workspaces: one app, per-domain libraries under `libs/<scope>/<name>`, route-scoped providers, signals over RxJS, SignalStore and PrimeNG usage, performance and accessibility. It ships skills only, as Markdown, with no agents, hooks or scripts. The agents that plan, implement and review against these rules live in the `tether-web` plugin from the same marketplace.
+A Claude Code plugin of rules for Angular and Nx workspaces: one app, per-domain libraries under `libs/<scope>/<name>`, route-scoped providers, signals over RxJS, SignalStore, PrimeNG and Angular Material usage, layout reads, forms, template security, performance and accessibility. It ships skills only, as Markdown, with no agents, hooks or scripts. The agents that plan, implement and review against these rules live in the `tether-web` plugin from the same marketplace.
 
 > **Status: 0.3.1, early.** The rules are extracted from a production Angular/Nx workspace and have not yet been verified on other repositories. Rule ids are stable; wording may change. 0.3.0 moved the agents, the evals and four process skills to `tether-web`. Please open an issue when a rule does not fit your workspace.
 
@@ -92,7 +92,8 @@ Skills are referenced as `tether-nx:<skill>`.
 | `ng-performance` | Slow loads, jank, change detection, `@defer`, bundle size, Core Web Vitals. | vendored, MIT |
 | `ng-accessibility` | WCAG 2.2 AA, keyboard and screen-reader support, focus, contrast, reduced motion. | vendored, MIT |
 | `ng-signalstore` | NgRx SignalStore state: shared and derived state, entities, `rxMethod`, and the async shape of a store request (`tapResponse`, call state, no Observable-returning methods). | vendored, MIT, archived upstream |
-| `ng-primeng` | PrimeNG components: standalone imports, lazy and virtual-scroll tables, the Aura and Lara presets with design tokens. | vendored, MIT, archived upstream |
+| `ng-primeng` | PrimeNG components: standalone imports, lazy and virtual-scroll tables, the Aura and Lara presets with design tokens; plus original rules `PNG-1`…`PNG-8` for restyling, overlay services, form inputs, accessibility and specs. | vendored, MIT, archived upstream; `PNG-*` original |
+| `ng-material` | Angular Material and the CDK: per-component imports, Material 3 theming with `mat.theme` and override mixins, form fields with `mat-error`, tables, dialogs, accessibility, layout, and specs through component harnesses; rules `MAT-1`…`MAT-8`. | original |
 
 The process skills `investigating-codebase`, `writing-feature-spec`, `writing-adr` and `drawing-architecture-diagrams` moved to `tether-web` in 0.3.0 and are referenced as `tether-web:<skill>`.
 
