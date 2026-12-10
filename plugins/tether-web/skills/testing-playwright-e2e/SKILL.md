@@ -21,6 +21,7 @@ An e2e test proves a user journey through the real app in a real browser: what a
 | `E2E-4` | Third-party services are stubbed with `page.route(...).fulfill(...)` registered before `page.goto`; the app's own API is real against a seeded environment, or stubbed from a fixture whose shape comes from the project's generated client types, never an object typed by hand. | a journey that depends on a live payment provider; a stub with fields the API does not return |
 | `E2E-5` | Shared steps are Playwright fixtures (`test.extend`) or small page-object functions that return locators and perform actions; assertions stay in the test. | a page object whose methods assert and swallow failures |
 | `E2E-6` | Specs live in the app's e2e project, named for the journey (`checkout-pays-with-saved-card.spec.ts`); they run in CI on the affected apps (`nx affected -t e2e`), with traces kept on the first retry. A test that fails once and passes on retry is flaky and is fixed, not retried more. | `retries: 5` to hide a race |
+| `E2E-7` | A state is asserted by what defines it: `toHaveAttribute('aria-invalid', 'true')`, the error message text, `toBeDisabled()`, or the component's state class. A computed colour is asserted only when the colour is the requirement, and then against one shared constant named after the design token (`ERROR_COLOR` for `--color-error`), never a literal `rgb(...)` per spec. | `toHaveCSS('color', 'rgb(220, 38, 38)')` copied into every spec, which breaks on a restyle that changes nothing a user relies on |
 
 ## A journey
 
