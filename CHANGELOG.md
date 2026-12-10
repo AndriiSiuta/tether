@@ -2,6 +2,15 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## v0.8.2
+
+### tether-web 0.5.2
+- `conventions-reviewer` and `implementer` load `tether-nx:ng-i18n` on concrete triggers: a translation key or pipe, `$localize`, an `i18n` attribute, a count shown with a singular or plural word, or a date, number or currency shown to the user. "When it touches copy" was too vague. The reviewer filed a ternary plural under `COPY-1`, never loaded the skill, and the `plural-in-code` case failed 3 of 3. It now passes 3 of 3.
+- README: measured pass rates. All eight `rules` cases passed 3 of 3.
+
+### Repository
+- README: new Upgrade section. It covers moving the `extraKnownMarketplaces` pin first, adding the marketplace again when Claude Code drops it after the pin changes, updating every scope and project install, and removing a project install that will not update.
+
 ## v0.8.1
 
 ### tether-web 0.5.1

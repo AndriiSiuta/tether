@@ -2,7 +2,7 @@
 
 A Claude Code plugin with the workflow for a web front end: ten agents and the process skills they preload, which take a ticket from investigation to an open pull request. The order is investigator → spec-writer → planner → plan-validator → implementers in waves → code-reviewer on every task, conventions-reviewer on a new shape → ui-checker → syncing-docs → pr-creator. Every handoff is a file or a fixed report shape: a spec with numbered decisions, a plan whose tasks carry `touches:`, `conflicts_with:`, `spec:` and `checks:` fields, implementer reports with fixed labels and the failing test that came first, and reviewer tables that end on a verdict line. The Angular and Nx rules the agents apply come from `tether-nx`; this plugin holds the process.
 
-> **Status: 0.5.1, early.** The agents come from a production Angular/Nx workspace and have not yet been verified on other repositories. Expect wording and report-format changes. Please open an issue when a step does not fit your workflow.
+> **Status: 0.5.2, early.** The agents come from a production Angular/Nx workspace and have not yet been verified on other repositories. Expect wording and report-format changes. Please open an issue when a step does not fit your workflow.
 
 ## Install
 
@@ -17,7 +17,7 @@ claude plugin install tether-web@tether --scope local
 From GitHub, pinned to a tag:
 
 ```
-claude plugin marketplace add AndriiSiuta/tether#v0.8.1
+claude plugin marketplace add AndriiSiuta/tether#v0.8.2
 claude plugin install tether-nx@tether --scope local
 claude plugin install tether-web@tether --scope local
 ```
@@ -175,6 +175,8 @@ claude plugin eval plugins/tether-web --ablation none --runs 1 --no-publish --sc
 ```
 
 Add `--tag smoke` for the eight read-only cases (the reviewers, the implementer and the validator, with the clean counterparts), `--tag clean` for the three clean cases alone, `--tag rules` for the eight rule-family cases, `--tag planner` for the two planner cases, or `--case <name>` for one case. Drop `--ablation none --runs 1` for the default three runs with and without the plugin, which reports what the plugin adds. Results go to `evals/results/`, which is git-ignored. The first run asks you to trust the directory.
+
+Measured on 2026-12-10, 3 runs per case: all eight `rules` cases passed 3 of 3. `plural-in-code` passed only after the reviewer's trigger for `ng-i18n` was made concrete; with "when it touches copy", it failed 3 of 3 and reported the plural under `COPY-1`. The `smoke` cases passed together on every single-run pass that day; their per-case rates are not measured yet.
 
 ## Tests
 
