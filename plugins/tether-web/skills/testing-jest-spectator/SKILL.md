@@ -28,6 +28,7 @@ A reviewer cites these ids; a project replaces one with an `overrides:` line in 
 | `JEST-9` | Jest 30 matcher names only: `toHaveBeenCalled`, `toHaveBeenCalledWith`, `toThrow`. | Jest 30 |
 | `JEST-10` | Each spec has one `setup()` that every test calls and that builds the subject and fresh mocks (SIFERS); no `let` at `describe` level, no mock shared between tests. `beforeEach` and `afterEach` set up the test environment only (fake timers, `HttpTestingController.verify()`), never the subject. | The recipe, recipes §2 and §8 |
 | `JEST-11` | jsdom has no layout, `IntersectionObserver`, `ResizeObserver` or `Element.scroll*`: `setup()` stubs the observer and keeps its callback so the test can flip visibility or size, stubs the scroll method as `jest.fn()`, and the test asserts the call, never a pixel value. | recipes §11 |
+| `JEST-12` | Every kind of a view union (`loading`, `ready`, `empty`, `error`, or the project's own) has its own `it`, and a state the screen shows for an absent backend field has one too. | typescript-style `TS-2` |
 
 ## The recipe
 
