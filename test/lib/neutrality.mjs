@@ -18,6 +18,7 @@ export const ALLOWED_SCOPES = new Set([
   'axe-core',
   'spartan-ng',
   'ng-web-apis',
+  'tailwindcss',
   'azure-devops',
   'anthropic-ai',
   'playwright',

@@ -1,6 +1,6 @@
 ---
 name: testing-playwright-e2e
-description: Use when writing or reviewing a Playwright end-to-end test in an Nx workspace — an `*-e2e` project, `playwright.config.ts`, a user journey across routes, a login that every test needs, a backend that must be stubbed, a flaky test that waits on a timeout or a CSS selector — and not for the ui-checker's one-line `UI:` checks or for unit specs.
+description: Use when writing or reviewing a Playwright end-to-end test — an Nx `*-e2e` project or a standalone suite that runs against a deployed environment, `playwright.config.ts`, a user journey across routes, a login that every test needs, a backend that must be stubbed, a flaky test that waits on a timeout or a CSS selector — and not for the ui-checker's one-line `UI:` checks or for unit specs.
 ---
 
 # End-to-end tests with Playwright
@@ -9,7 +9,7 @@ Read `.claude/tether-web.md` first; where it differs from this file, it wins.
 
 ## Overview
 
-An e2e test proves a user journey through the real app in a real browser: what a user sees and does, not how components are built. Unit specs (`testing-jest-spectator`) prove behaviour; e2e tests prove the pieces are wired together. Keep them few, one per journey that matters, and make each one independent and deterministic. The rules follow playwright.dev's best-practices, locators, assertions, auth and mock pages. In Nx, an app's e2e project is a separate project (usually `<app>-e2e`) created with the `@nx/playwright` configuration generator; read its options with `npx nx g @nx/playwright:configuration --help` before running it, and its `webServer`/`baseURL` from the generated `playwright.config.ts`.
+An e2e test proves a user journey through the real app in a real browser: what a user sees and does, not how components are built. Unit specs (`testing-jest-spectator`) prove behaviour; e2e tests prove the pieces are wired together. Keep them few, one per journey that matters, and make each one independent and deterministic. The rules follow playwright.dev's best-practices, locators, assertions, auth and mock pages. In Nx, an app's e2e project is a separate project (usually `<app>-e2e`) created with `npx nx g @nx/playwright:configuration --project=<app>-e2e`. Its options (checked against `@nx/playwright` 24.1): `--directory` (default `e2e`), `--webServerCommand` and `--webServerAddress`, their `--ciWebServerCommand` and `--ciWebServerAddress` twins for `CI`, `--js`, `--linter`, `--skipInstall`; confirm them with `--help` on the installed version. Read `webServer` and `baseURL` from the generated `playwright.config.ts`.
 
 ## Rules
 
@@ -22,6 +22,18 @@ An e2e test proves a user journey through the real app in a real browser: what a
 | `E2E-5` | Shared steps are Playwright fixtures (`test.extend`) or small page-object functions that return locators and perform actions; assertions stay in the test. | a page object whose methods assert and swallow failures |
 | `E2E-6` | Specs live in the app's e2e project, named for the journey (`checkout-pays-with-saved-card.spec.ts`); they run in CI on the affected apps (`nx affected -t e2e`), with traces kept on the first retry. A test that fails once and passes on retry is flaky and is fixed, not retried more. | `retries: 5` to hide a race |
 | `E2E-7` | A state is asserted by what defines it: `toHaveAttribute('aria-invalid', 'true')`, the error message text, `toBeDisabled()`, or the component's state class. A computed colour is asserted only when the colour is the requirement, and then against one shared constant named after the design token (`ERROR_COLOR` for `--color-error`), never a literal `rgb(...)` per spec. | `toHaveCSS('color', 'rgb(220, 38, 38)')` copied into every spec, which breaks on a restyle that changes nothing a user relies on |
+
+## A standalone suite against a deployed environment
+
+Some suites live in their own repository and run against a shared environment (UAT, staging) after each deploy, not against a dev server. The rules hold; `E2E-6`'s Nx placement does not, and these replace it:
+
+- `baseURL` comes from an environment variable with the shared environment as its default, never a hard-coded host in a spec.
+- `globalSetup` signs in once per role through the API and writes each role's `storageState`; it also warms the environment by calling the authenticated endpoints the first specs need, because a cold deploy answers the first requests slowly and fails specs that would pass a minute later.
+- Data a spec creates carries a run marker (a prefix or a dated name) so it can be found and cleaned; specs never depend on data another spec created.
+- Pickers, dropdowns and date panels are located inside the newest overlay (`page.locator('.p-select-overlay').last()`, or the component's own overlay role), because the previous field's overlay can still be in the DOM while it closes.
+- A required field the environment's configuration can switch on (a cost centre, a consent box) is filled by one helper that does nothing when the field is absent.
+- `retries: 1` in CI only, with the trace on the first retry; the reporter that publishes to the test-case system maps one spec to one test case id.
+- A failure after a deploy is read against the app's changes first: a restyle can break a colour or class assertion while the behaviour is fine (`E2E-7`), and can equally break the behaviour the assertion protects.
 
 ## A journey
 

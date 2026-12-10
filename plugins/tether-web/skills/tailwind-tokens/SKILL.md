@@ -1,6 +1,6 @@
 ---
 name: tailwind-tokens
-description: Use when writing or reviewing Tailwind 3 classes in an Angular template — a layout copied from a design frame, a width or height that looks fixed, a colour or spacing value the design gives in pixels, a two-column page, an icon that needs a size, an arbitrary value in square brackets — before the template is written and again at review.
+description: Use when writing or reviewing Tailwind 3 or 4 classes in an Angular template — a layout copied from a design frame, a width or height that looks fixed, a colour or spacing value the design gives in pixels, a two-column page, an icon that needs a size, an arbitrary value in square brackets, a state class that changes a colour, a Tailwind 3 to 4 upgrade — before the template is written and again at review.
 ---
 
 # Tailwind tokens
@@ -27,7 +27,7 @@ Each row is a rule with an id, `TW-1` to `TW-11`; a reviewer cites the id, and a
 | `TW-8` | An icon | `size-*` on the icon host: `class="flex size-5 shrink-0"`; an inline SVG inside fills it (`[&>svg]:size-full`) | `w-5 h-5` pairs, `width`/`height` attributes on the SVG |
 | `TW-9` | A value with no token | An arbitrary value (`rounded-[10px]`, `text-[28px]`) only when no token is close **and** a sibling library already uses the same value | a new arbitrary value per screen |
 | `TW-10` | A one-off style | A utility class in the template | a component `.scss` rule a utility can express |
-| `TW-11` | A state that changes a colour, size or other property (error, selected, disabled) | One class per property at a time: bind both sides (`[class.text-ui-error]="invalid"` and `[class.text-ui-high-emphasis]="!invalid"`) or one `[ngClass]`/`[class]` expression that picks one. Two utilities for the same property on one element resolve by their order in the generated stylesheet, not in the `class` attribute, so the state class can silently lose. | `class="text-ui-high-emphasis" [class.text-ui-error]="invalid"`, an error state that never shows |
+| `TW-11` | A state that changes a colour, size or other property (error, selected, disabled) | One class per property at a time: bind both sides (`[class.text-ui-error]="invalid"` and `[class.text-ui-high-emphasis]="!invalid"`) or one `[ngClass]`/`[class]` expression that picks one. Two utilities for the same property on one element resolve by their order in the generated stylesheet, not in the `class` attribute, so the state class can silently lose. The same holds for a class string a `computed` or a `host: { class }` builds in TypeScript: it returns one class per property, never a fixed one plus a state one. | `class="text-ui-high-emphasis" [class.text-ui-error]="invalid"`, an error state that never shows |
 
 ## Before and after
 
@@ -44,6 +44,23 @@ Each row is a rule with an id, `TW-1` to `TW-11`; a reviewer cites the id, and a
   <aside class="rounded-xl text-ui-medium-emphasis">…</aside>
 </div>
 ```
+
+## Tailwind 4
+
+Tailwind 4 declares tokens in CSS, not `tailwind.config.js`: `@theme { --color-ui-error: …; }` creates `text-ui-error`, and every token is also a CSS variable. A JavaScript config still loads, but only through `@config "…/tailwind.config.js";`. The `TW-*` rules hold, with these renames (tailwindcss.com/docs/upgrade-guide):
+
+| Tailwind 3 | Tailwind 4 |
+|---|---|
+| `shadow-sm`, `shadow` | `shadow-xs`, `shadow-sm` (same for `drop-shadow`, `blur`, `backdrop-blur`, `rounded`) |
+| `outline-none` | `outline-hidden` |
+| `ring` (3px, blue) | `ring-3`; a bare `ring` is now 1px in `currentColor` |
+| `bg-opacity-50` and the other `*-opacity-*` | `bg-black/50` |
+| `flex-shrink-0`, `flex-grow` | `shrink-0`, `grow` |
+| `!flex` | `flex!` |
+| `bg-[--brand]` | `bg-(--brand)` |
+| `border` with the gray-200 default | `border` in `currentColor`: name the colour (`border-ui-outline`) |
+
+Upgrade with `npx @tailwindcss/upgrade` (Node 20+) on its own branch, then review the diff against `TW-2` (colour tokens by name) and `TW-11`; an upgrade commit holds only what the tool wrote (`UPG-3`).
 
 ## Not this skill's job
 

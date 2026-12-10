@@ -86,6 +86,30 @@ facts:
 
 The rule overrides (`overrides:`), the library alias and the i18n files stay in `.claude/tether-nx.md`; see the `tether-nx` README.
 
+
+## Team setup
+
+Teammates get the same agents and rules when the project, not each person, carries them:
+
+1. **Commit the rules**: `.claude/tether-web.md`, `.claude/tether-nx.md` and the constitution file. Write every fact in role terms ("the ticket owner answers the open questions", "a reviewer"), never a person's name or a personal preference; dated rulings keep the date and the decision, not who made it.
+2. **Commit the plugin pin**: in `.claude/settings.json`, an `extraKnownMarketplaces` entry for `AndriiSiuta/tether` with `ref` set to a release tag, and `enabledPlugins` with `tether-nx@tether` and `tether-web@tether` set to `true`. Claude Code offers the install when a teammate trusts the folder, and an upgrade is one reviewed change to `ref` (the root README's Upgrade section covers the rest).
+3. **Keep the personal parts local**: your model choices, review-depth habits and anything about how you work go in `CLAUDE.local.md` and `.claude/settings.local.json`, both git-ignored.
+4. **Decide where specs live**: committed `paths.specs` (and ADRs) review the decisions with the code and keep their history; plans and run reports are usually local. Whatever stays local goes in `harness.json`'s `localOnlyPaths`, so the `pr-creator` refuses a branch that touches it, and in each clone's `.git/info/exclude`, which git does not share.
+
+A team rules file starts from the template above with only project facts in it:
+
+```markdown
+# Project rules (tether-web)
+tracker: jira
+pr: ado
+verify: npm run verify -- --base {base}
+paths: { specs: docs/specs, plans: docs/plans, reports: docs/reports, followUps: docs/follow-ups.md }
+facts:
+  - Specs are `docs/specs/YYYY-MM-DD-<ticket>-<slug>.md` and are committed with the change.
+  - The ticket owner answers a spec's open questions; the spec quotes the answer with its date.
+  - Commits are `type(<ticket>): <imperative summary>` with a body.
+```
+
 ## Agents
 
 Agents are dispatched with the Agent tool as `tether-web:<agent>`.
@@ -131,7 +155,7 @@ Skills are referenced as `tether-web:<skill>`.
 | `drawing-architecture-diagrams` | A context, container, flow, sequence or entity-relationship diagram for a spec, ADR or README. | moved from `tether-nx` |
 | `constitution` | The non-negotiables a project will not relitigate, each with an id `CON-<n>`: where they live, how the planner, validator, implementers and reviewers apply them, and a default set in `references/default-constitution.md`. | original |
 | `testing-jest-spectator` | Jest specs with Spectator for components, services, stores, pipes and utils: factories, `data-testid` queries, fixtures by spread, stores through `TestBed`, `rxMethod` and `resource` in tests, what not to mock; rule ids `JEST-1`…`JEST-12`; recipes in `references/recipes.md`. | original |
-| `tailwind-tokens` | Tailwind 3 classes: scale tokens over arbitrary values, colour tokens by name, no fixed width or height on a layout box, two-column frames, when an arbitrary value is allowed, one class per property for a state; rule ids `TW-1`…`TW-11`. | original |
+| `tailwind-tokens` | Tailwind 3 and 4 classes: scale tokens over arbitrary values, colour tokens by name, no fixed width or height on a layout box, two-column frames, when an arbitrary value is allowed, one class per property for a state; rule ids `TW-1`…`TW-11`. | original |
 | `ui-check-playwright-cli` | How the ui-checker drives `playwright-cli`: the `UI:` line grammar, `scripts/ui-check.sh` for one text check with a screenshot, and what to do when an assertion fails. | original |
 | `writing-review-comments` | Turning reviewer findings into pull request comments for a person: thanks, the rule id, the reason from the constitution's `references/why.md`, a concrete suggestion, a summary comment, and drafts shown to the owner before anything is posted. | original |
 | `testing-playwright-e2e` | End-to-end tests with Playwright in an Nx e2e project: user-facing locators, web-first assertions, isolated tests with a setup-project login, stubbed third parties, fixtures, CI on affected apps, states asserted by what defines them rather than a copied colour; rules `E2E-1`…`E2E-7`. | original |
