@@ -2,6 +2,11 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## Unreleased
+
+### tether-web
+- Three eval cases with a clean input, one beside each case that expects a failure: `conventions-reviewer-passes-clean-change`, `code-reviewer-passes-complete-change` and `plan-validator-dispatches-complete-plan` expect `Verdict: pass` or `Verdict: Dispatch` and no failing row, so an agent that always fails or always revises no longer passes the suite. They carry the `clean` tag.
+
 ## v0.6.0
 
 ### tether-web 0.3.0
