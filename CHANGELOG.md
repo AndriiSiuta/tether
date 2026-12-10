@@ -15,7 +15,6 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 - `typescript-style` recipe rows are rules `TS-2`…`TS-12`, next to `TS-1`.
 - `angular-nx-conventions` gains `DOM-1`…`DOM-4`: no layout read in a handler, effect or signal path; visibility, size and breakpoints from observers; scrolling with a known target; an unavoidable measurement in `afterRenderEffect` phases. `references/dom-layout.md` shows a scroll spy, a width switch and a popover before and after. `SIG-3` adds that a component `subscribe` goes through `takeUntilDestroyed()`.
 - `angular-nx-conventions` gains `FORM-1`…`FORM-4` (typed reactive forms, pure validators, labelled controls with announced errors, one submit path through a mapper) and `SEC-1`…`SEC-4` (no `bypassSecurityTrust*` on outside values, HTML only through sanitized bindings, URLs bound not concatenated, no secrets in the bundle or `localStorage`), with `references/forms.md` and `references/template-security.md`. The `conventions-reviewer` checks both families.
-
 - `ng-signalstore` injects a store's dependencies at the top of the `withMethods` body instead of as default parameters, in the rule and in both examples; `NOTICE` records the change.
 - The README's harness example and the `angular-nx-conventions` done-when list carry the `Red:` report field the implementers already write.
 
