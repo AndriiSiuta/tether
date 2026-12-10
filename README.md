@@ -19,7 +19,7 @@ A Claude Code plugin marketplace with five plugins.
 From the project directory:
 
 ```
-claude plugin marketplace add AndriiSiuta/tether#v0.6.0
+claude plugin marketplace add AndriiSiuta/tether#v0.7.0
 claude plugin install tether@tether --scope local
 claude plugin install tether-nx@tether --scope local
 claude plugin install tether-web@tether --scope local
