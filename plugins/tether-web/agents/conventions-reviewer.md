@@ -1,7 +1,7 @@
 ---
 name: conventions-reviewer
 description: Read-only review of a diff or commit in an Angular Nx workspace against every rule id of angular-nx-conventions, typescript-style (TS-*), tailwind-tokens (TW-*) and testing-jest-spectator (JEST-*), every constitution id, lint parity versus the base, dependencies and commit style. Dispatch it after an implementer task the plan marks as a new shape, beside code-reviewer (spec conformance, pairings and correctness); it returns one `Rule | Verdict | Evidence` table of the failing and unverified rules, every row citing `path:line`, a count line, and ends with `Verdict: pass` or `Verdict: fail`, and never edits.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 skills:
   - tether-nx:angular-nx-conventions

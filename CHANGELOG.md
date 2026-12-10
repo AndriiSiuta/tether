@@ -9,6 +9,9 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 
 ### tether-web
 - New skill `testing-playwright-e2e` (`E2E-1`…`E2E-6`). `testing-jest-spectator` gains a Vitest section, since new Angular 21 projects default to Vitest.
+- Seven eval cases tagged `rules`, one per rule family the earlier cases never exercised: `DOM-1`, `SEC-1`, `TW-3`/`CON-6`, `JEST-10`, `FORM-1`, `ZL-2` and `I18N-3`. Each feeds the conventions-reviewer a diff that breaks exactly that rule. The last two also check that the reviewer loads `ng-zoneless` and `ng-i18n` on its own.
+- `conventions-reviewer` and `planner` gain the `Skill` tool. Both were told to load skills on demand, but their `tools:` allowlist left out `Skill`, so they could not. The new `ZL-2` and `I18N-3` eval cases failed on this until the fix.
+- The `plan-validator-dispatches-complete-plan` fixture had two real defects the validator found: a `data-testid` no decision named, and `resource` params that are `undefined` for "All", which skips the loader. Both are fixed in the spec and the plan.
 - The implementer and conventions-reviewer load the new skills when a change touches their area, and the reviewer reports their ids; the planner loads `ng-upgrade` for an upgrade and the e2e skill for an e2e test.
 
 ## v0.7.0

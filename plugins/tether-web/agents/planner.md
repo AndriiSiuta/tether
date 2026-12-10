@@ -1,7 +1,7 @@
 ---
 name: planner
 description: Writes the implementation plan for an approved spec into the rules file's paths.plans (default docs/plans), one tagged task per dispatchable unit with touches, conflicts_with, spec and checks fields, a Shared files list and Waves, and reports the path plus the task list. Dispatch after the spec is agreed, before any code is written.
-tools: Read, Grep, Glob, Bash, Write, Edit
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 model: inherit
 effort: high
 maxTurns: 60

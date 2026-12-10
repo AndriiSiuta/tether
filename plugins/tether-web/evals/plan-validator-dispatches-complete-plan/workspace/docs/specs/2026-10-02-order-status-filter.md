@@ -38,8 +38,8 @@ The select, its state and the empty line live in the `order-list` slice of `libs
 ## Decisions
 
 - D1: `OrdersApi.fetchOrders` takes an optional `OrderStatus` and sends it as the `status` query parameter of `GET /api/orders`; All sends no parameter. The raw query value is parsed once in `libs/orders/data-access` by `toOrderStatus(value: string | null): OrderStatus | undefined`, where `undefined` means All: an absent or unknown value is All, not an error.
-- D2: A status select (`data-testid="order-status-select"`) in the `order-list` slice reads the `status` query parameter through `toOrderStatus` and writes it with router navigation, All removing it; the list's `resource` takes the status as its params, reloads from it and keeps the previous rows while it reloads.
-- D3: When the filtered list is empty, the order list shows the `orders.orderList.empty` line instead of rows.
+- D2: A status select (`data-testid="order-status-select"`) in the `order-list` slice reads the `status` query parameter through `toOrderStatus` and writes it with router navigation, All removing it; the list's `resource` takes `{ status }` as its params (always defined, so All loads too), reloads from it and keeps the previous rows while it reloads.
+- D3: When the filtered list is empty, the order list shows the `orders.orderList.empty` line (`data-testid="order-list-empty"`) instead of rows.
 
 ## Tests
 

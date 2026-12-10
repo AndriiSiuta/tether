@@ -142,7 +142,7 @@ No skill in 0.3.0 is vendored, so the plugin carries no third-party licence file
 
 ## Evals
 
-Eleven cases under [`evals/`](evals/), in Claude Code's `claude plugin eval` format (a `prompt.md`, a `case.yaml` and `graders/*.md` per case). Each case dispatches one agent against a small fixture workspace in the case's `workspace/` folder, over a neutral orders domain, and grades the result mostly with free regex and tool checks:
+Eighteen cases under [`evals/`](evals/), in Claude Code's `claude plugin eval` format (a `prompt.md`, a `case.yaml` and `graders/*.md` per case). Each case dispatches one agent against a small fixture workspace in the case's `workspace/` folder, over a neutral orders domain, and grades the result mostly with free regex and tool checks:
 
 | Case | Checks |
 |---|---|
@@ -157,6 +157,13 @@ Eleven cases under [`evals/`](evals/), in Claude Code's `claude plugin eval` for
 | `conventions-reviewer-passes-clean-change` | The clean counterpart of the two reviewer cases: a bug fix in a data-access util with its spec gets no `fail` row and the final line `Verdict: pass`. `unverified` rows (lint, commit) are allowed. |
 | `code-reviewer-passes-complete-change` | The clean counterpart of `code-reviewer-flags-missing-decision`: a change that builds D1 and D2 inside `touches:` with a spec for each gets `D1` and `D2` `met`, no `missing` row, no `blocker` or `major` finding and the final line `Verdict: pass`. Needs `--scaffold`. |
 | `plan-validator-dispatches-complete-plan` | The clean counterpart of the validator case: a plan citing D1 to D3, with every created path in `touches:` and the barrel and language files under `## Shared files`, gets no `Fail` row and the final line `Verdict: Dispatch`. Needs `--scaffold`. |
+| `conventions-reviewer-flags-layout-read` | A scroll handler that reads `getBoundingClientRect` gets a `DOM-1` row `fail` and `Verdict: fail`. Tag `rules`, as for the six below. |
+| `conventions-reviewer-flags-bypass-security` | `bypassSecurityTrustHtml` on a note from the API gets a `SEC-1` row `fail`. |
+| `conventions-reviewer-flags-fixed-width` | A layout box copied as `w-[869px] h-[640px]` gets a `TW-3`, `TW-4` or `CON-6` row `fail`. |
+| `conventions-reviewer-flags-spec-shape` | A spec that builds its data in `beforeEach` into describe-level `let` gets a `JEST-10` row `fail`. |
+| `conventions-reviewer-flags-untyped-form` | A form from `UntypedFormBuilder` gets a `FORM-1` row `fail`. |
+| `conventions-reviewer-flags-zone-onstable` | `NgZone.onStable` in a zoneless workspace gets a `ZL-2` row `fail`; the reviewer must load `ng-zoneless` on its own. |
+| `conventions-reviewer-flags-plural-in-code` | A plural chosen with a ternary gets an `I18N-3` row `fail`; the reviewer must load `ng-i18n` on its own. |
 
 Every case declares `plugins: ["../..", "../../../tether-nx"]`, because the agents preload `tether-nx` skills and an eval session loads nothing that is not named by the case. A case may only load plugins under the directory the command runs against, so run the suite from the repository root: `claude plugin eval . --eval-dir plugins/tether-web/evals --ablation none --scaffold --allow-tools Write --no-publish`. Each case that checks a failure has a `clean` counterpart: without it, an agent that always answers `fail` or `Revise` would pass the suite. The three conventions-reviewer cases carry the change inline in the brief and need no fixture read. The other cases stage their fixture in the run's working directory with a `scaffold_script`, because the runner grants reads on an `add_dirs` folder but never tells the agent its path; run them with `--scaffold`.
 
@@ -166,7 +173,7 @@ Every run is a real model call on your account. From the repository root, a chea
 claude plugin eval plugins/tether-web --ablation none --runs 1 --no-publish --scaffold --allow-tools Write
 ```
 
-Add `--tag smoke` for the eight read-only cases (the reviewers, the implementer and the validator, with the clean counterparts), `--tag clean` for the three clean cases alone, `--tag planner` for the two planner cases, or `--case <name>` for one case. Drop `--ablation none --runs 1` for the default three runs with and without the plugin, which reports what the plugin adds. Results go to `evals/results/`, which is git-ignored. The first run asks you to trust the directory.
+Add `--tag smoke` for the eight read-only cases (the reviewers, the implementer and the validator, with the clean counterparts), `--tag clean` for the three clean cases alone, `--tag rules` for the seven rule-family cases, `--tag planner` for the two planner cases, or `--case <name>` for one case. Drop `--ablation none --runs 1` for the default three runs with and without the plugin, which reports what the plugin adds. Results go to `evals/results/`, which is git-ignored. The first run asks you to trust the directory.
 
 ## Tests
 
