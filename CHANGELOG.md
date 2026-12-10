@@ -6,6 +6,12 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 
 ### tether-web
 - The README status line says 0.3.0, matching the manifest.
+- `investigator` swaps its `tools:` allowlist for `disallowedTools: Write, Edit, NotebookEdit`. The allowlist dropped the session's MCP tools, so the agent could not call the tracker or design tool its own steps name. It also passes the rules file's design-tool facts to its design subagent and sweeps `mocks/` and `testing/` folders.
+- `planner` orders each task seam → failing spec → implement → verify → commit, which matches the implementers' red-first step. Its self-review checks `data-testid`s and preview fixture variants. With `amendSpec: false` in the rules file, it stops and reports a missing decision instead of amending the spec.
+- `implementer` loads `ng-signalstore`, `ng-performance`, `ng-primeng` or `ng-accessibility` when the task touches their area. Both implementers ask before regenerating a generated API client and run the rules file's new `check` command after `verify`. `implementer-mechanical` holds every line it writes to the constitution.
+- `conventions-reviewer` checks each prohibition among the rules files' `facts` as a `FACT-W<n>` or `FACT-N<n>` row, loads `ng-signalstore` and `ng-primeng` when the diff touches them, and with `reviewBar: whole-file` judges every line of a touched file.
+- `pr-creator` stops unless the brief confirms the owner reviewed the branch, and keeps an Azure DevOps body under its 4000-character limit.
+- `testing-jest-spectator` adds `JEST-12`: every kind of a view union has its own `it`.
 - New skill `fixing-bugs`: a defect goes investigator → reproduce → a one-task bug brief whose `D1` is the behaviour after the fix → implementer with the red test at the layer of the cause → reviewers → follow-ups for siblings with the same cause.
 - Three eval cases with a clean input, one beside each case that expects a failure: `conventions-reviewer-passes-clean-change`, `code-reviewer-passes-complete-change` and `plan-validator-dispatches-complete-plan` expect `Verdict: pass` or `Verdict: Dispatch` and no failing row, so an agent that always fails or always revises no longer passes the suite. They carry the `clean` tag.
 - `testing-jest-spectator` adds `JEST-10`, one `setup()` per spec with fresh mocks and no describe-level state (SIFERS), and `JEST-11`, stubbing `IntersectionObserver` and scroll methods in jsdom and asserting the call; recipes §8 now uses `setup()` and §11 is new.
