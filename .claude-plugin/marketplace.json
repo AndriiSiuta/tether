@@ -13,7 +13,7 @@
     {
       "name": "tether-nx",
       "source": "./plugins/tether-nx",
-      "description": "Angular and Nx rules for Claude Code agents: library layers, route-scoped providers, signals over RxJS, SignalStore and PrimeNG rules, performance and accessibility; the agents that apply them live in tether-web. A project overrides any rule in .claude/tether-nx.md."
+      "description": "Angular and Nx rules for Claude Code agents: library layers, route-scoped providers, signals over RxJS, SignalStore, PrimeNG and Angular Material rules, layout reads, forms, template security, performance and accessibility; the agents that apply them live in tether-web. A project overrides any rule in .claude/tether-nx.md."
     },
     {
       "name": "tether-web",

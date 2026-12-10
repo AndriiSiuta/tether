@@ -2,10 +2,11 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
-## Unreleased
+## v0.7.0
 
-### tether-web
-- The README status line says 0.3.0, matching the manifest.
+### tether-web 0.4.0
+- Breaking: `pr-creator` stops with `Blocked:` unless its brief says the owner reviewed the branch; add that line to the dispatch.
+- The README status line follows the manifest.
 - `investigator` swaps its `tools:` allowlist for `disallowedTools: Write, Edit, NotebookEdit`. The allowlist dropped the session's MCP tools, so the agent could not call the tracker or design tool its own steps name. It also passes the rules file's design-tool facts to its design subagent and sweeps `mocks/` and `testing/` folders.
 - `planner` orders each task seam → failing spec → implement → verify → commit, which matches the implementers' red-first step. Its self-review checks `data-testid`s and preview fixture variants. With `amendSpec: false` in the rules file, it stops and reports a missing decision instead of amending the spec.
 - `implementer` loads `ng-signalstore`, `ng-performance`, `ng-primeng` or `ng-accessibility` when the task touches their area. Both implementers ask before regenerating a generated API client and run the rules file's new `check` command after `verify`. `implementer-mechanical` holds every line it writes to the constitution.
@@ -17,7 +18,7 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 - `testing-jest-spectator` adds `JEST-10`, one `setup()` per spec with fresh mocks and no describe-level state (SIFERS), and `JEST-11`, stubbing `IntersectionObserver` and scroll methods in jsdom and asserting the call; recipes §8 now uses `setup()` and §11 is new.
 - `tailwind-tokens` rows are rules `TW-1`…`TW-10` and `testing-jest-spectator` has rules `JEST-1`…`JEST-11`. `conventions-reviewer` preloads both skills and checks `TS-2`…`TS-12`, `TW-*` and `JEST-*` on the touched `.ts` files, templates and specs, so a Tailwind or spec problem becomes a table row with an id a PR comment can cite. `implementer` preloads `tailwind-tokens`. Overrides for the new ids go in `.claude/tether-nx.md` with the others.
 
-### tether-nx
+### tether-nx 0.4.0
 - `typescript-style` recipe rows are rules `TS-2`…`TS-12`, next to `TS-1`.
 - `angular-nx-conventions` gains `DOM-1`…`DOM-4`: no layout read in a handler, effect or signal path; visibility, size and breakpoints from observers; scrolling with a known target; an unavoidable measurement in `afterRenderEffect` phases. `references/dom-layout.md` shows a scroll spy, a width switch and a popover before and after. `SIG-3` adds that a component `subscribe` goes through `takeUntilDestroyed()`.
 - `angular-nx-conventions` gains `FORM-1`…`FORM-4` (typed reactive forms, pure validators, labelled controls with announced errors, one submit path through a mapper) and `SEC-1`…`SEC-4` (no `bypassSecurityTrust*` on outside values, HTML only through sanitized bindings, URLs bound not concatenated, no secrets in the bundle or `localStorage`), with `references/forms.md` and `references/template-security.md`. The `conventions-reviewer` checks both families.
