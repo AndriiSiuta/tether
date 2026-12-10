@@ -31,8 +31,9 @@ rewritten as a trigger, and the tags and globs keys dropped; a one-line
 pointer to the project rules file added after the first heading; the Links
 and Install sections replaced by a link to AGENTS.md; a section "Async in a
 store" appended (rxMethod with tapResponse and a call-state feature, no
-Observable-returning store methods, no swap tokens for previews). AGENTS.md
-is included unchanged.
+Observable-returning store methods, no swap tokens for previews, a store's
+dependencies injected at the top of the withMethods body), and the before and
+after examples in it written that way. AGENTS.md is included unchanged.
 
 skills/ng-primeng — from alfredoperez/angular-best-practices, the
 angular-best-practices-primeng skill at version 1.2.0 (the upstream

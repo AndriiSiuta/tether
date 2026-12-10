@@ -5,6 +5,7 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 ## Unreleased
 
 ### tether-web
+- The README status line says 0.3.0, matching the manifest.
 - New skill `fixing-bugs`: a defect goes investigator → reproduce → a one-task bug brief whose `D1` is the behaviour after the fix → implementer with the red test at the layer of the cause → reviewers → follow-ups for siblings with the same cause.
 - Three eval cases with a clean input, one beside each case that expects a failure: `conventions-reviewer-passes-clean-change`, `code-reviewer-passes-complete-change` and `plan-validator-dispatches-complete-plan` expect `Verdict: pass` or `Verdict: Dispatch` and no failing row, so an agent that always fails or always revises no longer passes the suite. They carry the `clean` tag.
 - `testing-jest-spectator` adds `JEST-10`, one `setup()` per spec with fresh mocks and no describe-level state (SIFERS), and `JEST-11`, stubbing `IntersectionObserver` and scroll methods in jsdom and asserting the call; recipes §8 now uses `setup()` and §11 is new.
@@ -14,6 +15,9 @@ All notable changes to the `tether` marketplace and its plugins. Versions follow
 - `typescript-style` recipe rows are rules `TS-2`…`TS-12`, next to `TS-1`.
 - `angular-nx-conventions` gains `DOM-1`…`DOM-4`: no layout read in a handler, effect or signal path; visibility, size and breakpoints from observers; scrolling with a known target; an unavoidable measurement in `afterRenderEffect` phases. `references/dom-layout.md` shows a scroll spy, a width switch and a popover before and after. `SIG-3` adds that a component `subscribe` goes through `takeUntilDestroyed()`.
 - `angular-nx-conventions` gains `FORM-1`…`FORM-4` (typed reactive forms, pure validators, labelled controls with announced errors, one submit path through a mapper) and `SEC-1`…`SEC-4` (no `bypassSecurityTrust*` on outside values, HTML only through sanitized bindings, URLs bound not concatenated, no secrets in the bundle or `localStorage`), with `references/forms.md` and `references/template-security.md`. The `conventions-reviewer` checks both families.
+
+- `ng-signalstore` injects a store's dependencies at the top of the `withMethods` body instead of as default parameters, in the rule and in both examples; `NOTICE` records the change.
+- The README's harness example and the `angular-nx-conventions` done-when list carry the `Red:` report field the implementers already write.
 
 ### Repository
 - `test/rule-ids.test.mjs` fails when a `tether-web` agent cites a rule id no `tether-nx` or `tether-web` skill defines, ranges such as `TS-2`…`TS-12` included.
