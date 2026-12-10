@@ -103,7 +103,7 @@ An override names one id. A rule the file does not name keeps its default. A rul
 2. Placement checked against `NX-1`…`NX-6`, `FEAT-1`…`FEAT-3` and `DI-1`…`DI-3`; every import goes through an alias and a barrel; no new deep import.
 3. The rules file's `verify` command, run with the task's base commit, passes, and its output is pasted.
 4. A spec sits beside every changed behaviour (`TEST-1`), and every state of a view union has a case.
-5. The report ends with `Files:`, `Checks:`, `Deferred:` and `Plan edits:`, or with a single `Blocked:` line.
+5. The report ends with `Files:`, `Red:`, `Checks:`, `Deferred:` and `Plan edits:`, or with a single `Blocked:` line.
 
 ## Common mistakes
 

@@ -36,6 +36,7 @@ Every request a store makes follows one shape:
 - The request is wrapped in `tapResponse` (from `@ngrx/operators`), which handles `next` and `error` and keeps the stream alive after an error.
 - Loading and error live in a call-state feature: `withCallState` from `@angular-architects/ngrx-toolkit`, or a project `signalStoreFeature` with the same shape (`isLoading`, `isLoaded`, `error`). A component reads those signals; it never tracks its own `loading` flag for a store request.
 - No store method returns an Observable or a Promise. A component that needs to act after the request reads the store's signals in a `computed` or an `effect`.
+- A store's dependencies are `const dep = inject(Dep);` lines at the top of the `withMethods` (or `withHooks`) body, never default parameters of the factory: the injection reads the same as in a service or a component, and no reader mistakes a dependency for an argument the store passes.
 - No injection token that swaps the store for a fake one in a preview or a demo page. A preview provides the real store with a fake API service behind it, so the page runs the same code the app runs.
 
 Before: the method returns an Observable the component subscribes to, and loading is the component's problem.
@@ -43,11 +44,14 @@ Before: the method returns an Observable the component subscribes to, and loadin
 ```typescript
 export const OrdersStore = signalStore(
   withState({ orders: [] as readonly Order[] }),
-  withMethods((store, api = inject(OrdersApi)) => ({
-    load(customerId: string): Observable<readonly Order[]> {
-      return api.list(customerId).pipe(tap((orders) => patchState(store, { orders })));
-    },
-  })),
+  withMethods((store) => {
+    const api = inject(OrdersApi);
+    return {
+      load(customerId: string): Observable<readonly Order[]> {
+        return api.list(customerId).pipe(tap((orders) => patchState(store, { orders })));
+      },
+    };
+  }),
 );
 ```
 
@@ -57,21 +61,24 @@ After: the store owns the request and its call state.
 export const OrdersStore = signalStore(
   withState({ orders: [] as readonly Order[] }),
   withCallState(),
-  withMethods((store, api = inject(OrdersApi)) => ({
-    load: rxMethod<string>(
-      pipe(
-        tap(() => patchState(store, setLoading())),
-        switchMap((customerId) =>
-          api.list(customerId).pipe(
-            tapResponse({
-              next: (orders) => patchState(store, { orders }, setLoaded()),
-              error: (error: unknown) => patchState(store, setError(error)),
-            }),
+  withMethods((store) => {
+    const api = inject(OrdersApi);
+    return {
+      load: rxMethod<string>(
+        pipe(
+          tap(() => patchState(store, setLoading())),
+          switchMap((customerId) =>
+            api.list(customerId).pipe(
+              tapResponse({
+                next: (orders) => patchState(store, { orders }, setLoaded()),
+                error: (error: unknown) => patchState(store, setError(error)),
+              }),
+            ),
           ),
         ),
       ),
-    ),
-  })),
+    };
+  }),
 );
 ```
 
