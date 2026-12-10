@@ -68,11 +68,19 @@ An override names one id. A rule the file does not name keeps its default. A rul
 | `DOM-2` | Visibility is an `IntersectionObserver` (root = the scroll container) writing a `signal<boolean>`; size is a `ResizeObserver`; a breakpoint is `BreakpointObserver` from `@angular/cdk/layout` or a responsive class. Never `window.innerWidth` | review |
 | `DOM-3` | Scrolling is `element.scrollIntoView({ block, behavior })` or `container.scrollTo({ top, behavior })` with a value already known, never a `top` computed from a rect in the handler | review |
 | `DOM-4` | A measurement nothing else can give (a virtual-scroll row height, a popover the UI library does not place) runs in `afterRenderEffect` with its reads in `earlyRead`/`read` and its writes in `write`, once per render; reads and writes never share a phase | review |
+| `FORM-1` | A form is a typed reactive form from `inject(NonNullableFormBuilder)`; no `UntypedFormGroup`, no `any` control, no `ngModel` form with validation. Experimental signal forms (`@angular/forms/signals`) only when the rules file's `facts` opt in | review |
+| `FORM-2` | A validator is a pure function with a spec; one shared by two forms lives in a util library; a rule across fields is a validator on the group | review |
+| `FORM-3` | Every control has a label tied to it (`for`/`id` or `aria-labelledby`); its error shows once the control is touched or the form submitted, as a translation key linked with `aria-describedby`, chosen by a `computed` or pure mapping, never a template method | review |
+| `FORM-4` | Submit marks every control touched when the form is invalid and sends nothing; while the request runs the button is disabled; the raw value becomes the request model in one mapper; field errors from the server are set back on their controls | review |
+| `SEC-1` | No `bypassSecurityTrust*` on a value a user or an API can influence; a trusted constant goes through one typed wrapper with a spec | review |
+| `SEC-2` | HTML reaches the DOM only through an `[innerHTML]` binding Angular sanitizes; never `nativeElement.innerHTML =`, `insertAdjacentHTML`, `document.write` or HTML built by string concatenation | review |
+| `SEC-3` | A URL from a user or an API is bound with `[href]`/`[src]` (sanitized), never concatenated into markup; an external link opened in a new tab carries `rel="noopener noreferrer"` | review |
+| `SEC-4` | No secret, API key or token in source, an environment file or `localStorage`; an auth header is added by one interceptor for the app's own API origins only, and a token is never logged | review |
 | `GUARD-1` | A library-shape spec enforces `FEAT-1`/`FEAT-2` | — |
 | `GUARD-2` | A boundary lint enforces `NX-2`/`NX-4` | — |
 | `GUARD-3` | A provider-census spec enforces `DI-1` | — |
 
-"review" means no automated check exists; the reviewer cites the id. What each guard fails on, and how to build one where the workspace lacks it: [references/guards.md](references/guards.md). The data-flow rules with a worked example: [references/signals.md](references/signals.md). The layout rules `DOM-1`…`DOM-4` with before and after code, and how a spec covers them in jsdom: [references/dom-layout.md](references/dom-layout.md).
+"review" means no automated check exists; the reviewer cites the id. What each guard fails on, and how to build one where the workspace lacks it: [references/guards.md](references/guards.md). The data-flow rules with a worked example: [references/signals.md](references/signals.md). The form rules with a worked form: [references/forms.md](references/forms.md). The template-security rules with the unsafe and safe forms side by side: [references/template-security.md](references/template-security.md). The layout rules `DOM-1`…`DOM-4` with before and after code, and how a spec covers them in jsdom: [references/dom-layout.md](references/dom-layout.md).
 
 ### Placement in practice
 
@@ -111,4 +119,6 @@ An override names one id. A rule the file does not name keeps its default. A rul
 - `toObservable`, a Subject + switchMap pipeline or an Observable-returning service in new code (`SIG-2`).
 - A comment or JSDoc on new code (`CMP-3`), or an interface inside a service file (`CMP-2`).
 - A scroll spy that calls `getBoundingClientRect()` on every section in a `scroll` handler, or a layout switch on `window.innerWidth` (`DOM-1`, `DOM-2`).
+- A form value read by `form.value as Request` with no mapper, or an error message chosen by a template method (`FORM-3`, `FORM-4`).
+- `bypassSecurityTrustHtml` on a description the API returns, to keep its markup (`SEC-1`).
 - A lint rule silenced instead of the file fixed.

@@ -114,6 +114,8 @@ The implementers have every tool; the reviewers, the investigator and the valida
 8. `syncing-docs`: specs, plans, ADRs, the rules files and the follow-ups register checked against the code; new follow-ups appended to `paths.followUps`. It is a required row of the run's ledger; step 9 does not start without it.
 9. `pr-creator`, once the owner has reviewed the diff and the UI.
 
+A bug skips steps 1 to 3 in their feature form: the `investigator` traces the symptom, the dispatcher reproduces it and writes a one-task bug brief, and the flow continues at step 4. The `fixing-bugs` skill holds the brief and where the red test goes.
+
 ## Skills
 
 Skills are referenced as `tether-web:<skill>`.
@@ -129,6 +131,7 @@ Skills are referenced as `tether-web:<skill>`.
 | `tailwind-tokens` | Tailwind 3 classes: scale tokens over arbitrary values, colour tokens by name, no fixed width or height on a layout box, two-column frames, when an arbitrary value is allowed; rule ids `TW-1`…`TW-10`. | original |
 | `ui-check-playwright-cli` | How the ui-checker drives `playwright-cli`: the `UI:` line grammar, `scripts/ui-check.sh` for one text check with a screenshot, and what to do when an assertion fails. | original |
 | `writing-review-comments` | Turning reviewer findings into pull request comments for a person: thanks, the rule id, the reason from the constitution's `references/why.md`, a concrete suggestion, a summary comment, and drafts shown to the owner before anything is posted. | original |
+| `fixing-bugs` | A defect rather than a feature: reproduce it, a bug brief (a one-task plan with `D1` as the behaviour after the fix) instead of a spec, the red test at the layer of the cause, the smallest fix, and the follow-ups for siblings with the same cause. | original |
 | `syncing-docs` | Checking specs, plans, ADRs, the rules files and the follow-ups register against the code at the end of a branch. | original |
 
 No skill in 0.3.0 is vendored, so the plugin carries no third-party licence files.
