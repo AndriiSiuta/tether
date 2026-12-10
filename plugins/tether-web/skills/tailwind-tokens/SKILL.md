@@ -13,18 +13,20 @@ A design frame gives pixels at one viewport; the template gives tokens and flow.
 
 ## The recipe
 
-| Situation | Write | Not |
-|---|---|---|
-| Spacing, radius, type size, line height | A scale token: `gap-2.5`, `p-4`, `rounded-md`, `text-sm`, `leading-6` | `gap-[10px]`, `p-[16px]`, `rounded-[6px]` |
-| A colour | The project's colour token by name, from `tailwind.config.js` (the rules file's `facts` may name the prefix, e.g. `ui-`): `text-ui-high-emphasis`, `bg-ui-surface`, `border-ui-outline` | a hex (`text-[#1f2937]`), a palette colour (`text-gray-800`) the config does not bind to the theme |
-| A box the frame shows at 869 px | `flex-1`, `min-w-0`, `grid` tracks, padding | `w-[869px]`, `w-80`, `max-w-[869px]` |
-| A card the frame shows at 240 px tall | content plus padding (`p-4`), `gap-*` between rows | `h-[240px]`, `h-60`, `min-h-[240px]` |
-| A two-column frame (main and side) | `grid grid-cols-1 gap-6 xl:grid-cols-3`, main `xl:col-span-2`, side in the third column; stacks below `xl` | `flex` with `w-2/3` and `w-1/3`, or fixed column widths |
-| Equal columns of cards | `grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3` | `w-[calc(33%-1rem)]` |
-| An image thumbnail | A fixed size is right here: `size-12 object-cover`, `h-24 w-40 object-cover` | a thumbnail that stretches with its column |
-| An icon | `size-*` on the icon host: `class="flex size-5 shrink-0"`; an inline SVG inside fills it (`[&>svg]:size-full`) | `w-5 h-5` pairs, `width`/`height` attributes on the SVG |
-| A value with no token | An arbitrary value (`rounded-[10px]`, `text-[28px]`) only when no token is close **and** a sibling library already uses the same value | a new arbitrary value per screen |
-| A one-off style | A utility class in the template | a component `.scss` rule a utility can express |
+Each row is a rule with an id, `TW-1` to `TW-10`; a reviewer cites the id, and a project replaces a row with an `overrides:` line in `.claude/tether-nx.md`, where every rule override lives. `TW-3` and `TW-4` are `CON-6` written for Tailwind: where the project's constitution carries `CON-6`, a reviewer writes one row citing both.
+
+| Id | Situation | Write | Not |
+|---|---|---|---|
+| `TW-1` | Spacing, radius, type size, line height | A scale token: `gap-2.5`, `p-4`, `rounded-md`, `text-sm`, `leading-6` | `gap-[10px]`, `p-[16px]`, `rounded-[6px]` |
+| `TW-2` | A colour | The project's colour token by name, from `tailwind.config.js` (the rules file's `facts` may name the prefix, e.g. `ui-`): `text-ui-high-emphasis`, `bg-ui-surface`, `border-ui-outline` | a hex (`text-[#1f2937]`), a palette colour (`text-gray-800`) the config does not bind to the theme |
+| `TW-3` | A box the frame shows at 869 px | `flex-1`, `min-w-0`, `grid` tracks, padding | `w-[869px]`, `w-80`, `max-w-[869px]` |
+| `TW-4` | A card the frame shows at 240 px tall | content plus padding (`p-4`), `gap-*` between rows | `h-[240px]`, `h-60`, `min-h-[240px]` |
+| `TW-5` | A two-column frame (main and side) | `grid grid-cols-1 gap-6 xl:grid-cols-3`, main `xl:col-span-2`, side in the third column; stacks below `xl` | `flex` with `w-2/3` and `w-1/3`, or fixed column widths |
+| `TW-6` | Equal columns of cards | `grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3` | `w-[calc(33%-1rem)]` |
+| `TW-7` | An image thumbnail | A fixed size is right here: `size-12 object-cover`, `h-24 w-40 object-cover` | a thumbnail that stretches with its column |
+| `TW-8` | An icon | `size-*` on the icon host: `class="flex size-5 shrink-0"`; an inline SVG inside fills it (`[&>svg]:size-full`) | `w-5 h-5` pairs, `width`/`height` attributes on the SVG |
+| `TW-9` | A value with no token | An arbitrary value (`rounded-[10px]`, `text-[28px]`) only when no token is close **and** a sibling library already uses the same value | a new arbitrary value per screen |
+| `TW-10` | A one-off style | A utility class in the template | a component `.scss` rule a utility can express |
 
 ## Before and after
 
