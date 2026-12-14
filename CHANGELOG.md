@@ -2,6 +2,28 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## Unreleased
+
+Lessons from the first full run of the mobile workflow on a bare React Native app.
+
+### tether-rn
+- `NET-4`: a long call (a search, a booking, a payment) passes its own timeout, and a timeout reaches the caller as an error it can tell apart from a server answer and from no network.
+- `NET-5`: a request that creates or charges something is never sent twice by the client on its own (session-refresh replay after a 401, retry, offline queue) without an idempotency key.
+- `NET-6`: every failure reaches the caller as one typed app error with the status, the server's code and its user-facing `detail`; an already-typed error is never rewrapped as a generic one.
+- `DEV-3`: a WebView showing a third-party page (hosted payment or sign-in) has an origin allow-list, checks `onMessage` origin and shape, and never gets the app's token.
+- `CMP-3` is deprecated in favour of `CMP-6`. `CMP-3` banned every comment, while the default constitution's `CON-7` allows a business or backend reason, so implementers got two answers.
+
+### tether-mobile
+- `planner` and `spec-writer` place utils as `<concern>.util.ts` files of function declarations (`CON-10`), checking the spec's placement against the constitution. In the run, a one-function-per-file plan passed planning and failed only at the conventions review.
+- `code-reviewer` checks two new pairings: request-wrapper changes (replay after 401, the error `catch`, callers that read the error) and WebViews with third-party pages.
+- `conventions-reviewer` checks `NET-4`…`NET-6`, `DEV-3` and `CMP-6`.
+- `implementer` and `implementer-mechanical` cite `CMP-6` and the new network rules.
+- `testing-jest-rntl`: rows for "now", the device time zone (pin `TZ` in a Jest `globalSetup`; never skip a case by machine zone), cases pasted from a reference with `toEqual`, and testing a request wrapper through a mocked adapter.
+- README: "Check that it loaded", because an `enabledPlugins` entry without an install loads nothing and plugins load only from the session's working directory. Also how to run a multi-task wave in separate worktrees with a symlinked `node_modules` and cherry-pick afterwards.
+
+### Repository
+- `test/rule-ids-mobile.test.mjs`: every rule id a `tether-rn` or `tether-mobile` agent or skill cites must be defined, and a deprecated id must not be cited. The existing rule-id test covered only the web plugins.
+
 ## v0.9.0
 
 ### tether-nx 0.6.0
