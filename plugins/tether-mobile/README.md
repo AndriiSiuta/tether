@@ -24,6 +24,10 @@ claude plugin install tether-mobile@tether --scope local
 
 `tether-mobile` needs `tether-rn` (its agents preload `tether-rn` skills), which its `plugin.json` lists under `dependencies`.
 
+### Check that it loaded
+
+Run `claude plugin list` in the app's directory: `tether`, `tether-rn` and `tether-mobile` must each show `Scope: local` and `Status: ✔ enabled` for this project. A plugin listed under `enabledPlugins` in `.claude/settings.local.json` without an install loads nothing, and nothing warns. Plugins load when a session starts, from the session's working directory: start Claude in the app's directory. A session opened in a neighbouring repository (the backend, or a web client the app ports from) has none of these agents, skills or hooks, even when it edits the app's files.
+
 ## With tether
 
 Installed beside the `tether` plugin from the same marketplace, the two implementers get tether's report hook and fix-round cap, and the spec-writer gets the spec word cap. They act only on the agents named in the project's `.claude/harness.json`:
@@ -99,7 +103,7 @@ The implementers have every tool; the reviewers, the investigator and the valida
 1. `investigator` on the ticket, then a brainstorm with the user until the approach is agreed.
 2. `spec-writer`; the user settles its open decisions.
 3. `planner`, then `plan-validator`. The user confirms the `D<n>` lines the planner reports under `Spec amendments:`. On `Verdict: Revise`, send the table back to the planner and validate again; dispatch nothing until `Verdict: Dispatch`.
-4. Implementers, one wave at a time from the plan's `## Waves`: the tasks of a wave are independent and run in parallel; tasks that list each other in `conflicts_with:` run in order. Parallel implementers share one working tree, so each commits only its own pathspec. The files under `## Shared files` (the root navigator, param lists, the linking config, the root reducer, shared fixtures) belong to no task: implementers name the line they need under `Deferred:` as `Shared: <path>: <line>`, and the dispatcher commits those files once after the wave.
+4. Implementers, one wave at a time from the plan's `## Waves`: the tasks of a wave are independent and run in parallel; tasks that list each other in `conflicts_with:` run in order. Parallel implementers share one working tree, so each commits only its own pathspec. The files under `## Shared files` (the root navigator, param lists, the linking config, the root reducer, shared fixtures) belong to no task: implementers name the line they need under `Deferred:` as `Shared: <path>: <line>`, and the dispatcher commits those files once after the wave. Every implementer runs the whole type-check, so one task's half-written file fails the other's `verify`: when a wave has more than one task, dispatch each with `isolation: worktree`, or give each a git worktree of its own whose `node_modules` is a symlink to the main checkout's (an install per worktree is slow, and Metro and Jest follow the link), and cherry-pick each task's commits onto the feature branch after the wave, running `verify` once on the result.
 5. `code-reviewer` on every task, with the brief's `spec:` and `touches:` fields in its prompt; `conventions-reviewer` beside it only on tasks the plan marks `new shape`. The dispatcher refutes any finding without evidence.
 6. Fix rounds: rounds 1 and 2 resume the same implementer by name with the review table; a fresh dispatch only when that implementer is gone, or when the fix-round cap is reached and the user asks for another round.
 7. The click-through: the dispatcher gathers the plan's `## Click-through` and the implementers' `UI:` lines into one list, and the owner runs it on a simulator or emulator, on both platforms where a line names one.

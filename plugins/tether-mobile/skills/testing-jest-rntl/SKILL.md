@@ -28,6 +28,10 @@ One test file beside the file it tests, one `it` per behaviour, each failing wit
 | A hook | `renderHook(() => useOrderExport(orderId))`, then act through `result.current` and assert its returned state. |
 | Data | A fixture function per model, `orderItem(overrides)`, overridden by spread: `orderItem({ lines: [] })`. No object literal rebuilt per test, no shared mutable `beforeEach` state. |
 | Time | `jest.useFakeTimers()` and `jest.advanceTimersByTime(...)`, with `userEvent.setup({ advanceTimers: jest.advanceTimersByTime })`; restore real timers in `afterEach`. |
+| "Now" | `jest.useFakeTimers().setSystemTime(new Date('2026-06-12T09:00:00Z'))`, an ISO instant with its zone, never a local-time string. |
+| The device time zone | Code that reads local time (`getHours`, `setHours`, local midnight, `toLocaleString`) depends on the zone Jest runs in, and CI usually runs in UTC. Pin one zone for the whole suite with a Jest `globalSetup` that sets `process.env.TZ`; assigning it inside a test has no effect. That is a test-config change, so ask first. Never skip a case unless the machine is in a given zone: CI then never runs it (`CON-8`). |
+| Cases from a reference | When a spec gives input/output cases (a behaviour contract, vectors taken from another client's tests), paste each input unchanged and assert the whole output with `toEqual`, the case id first in the test name. Never rebuild the input through a helper, and never weaken the check to `toMatchObject` or one field. |
+| A request wrapper or interceptor | Drive the real HTTP client with a mocked adapter, not a mocked wrapper. Assert the request config it sends (timeout, headers), how many times the adapter is called after a 401 for a call that must not be replayed (`NET-5`), and the typed error a timeout, a business error and a problem+json body each produce (`NET-4`, `NET-6`). |
 
 ## Native modules
 
@@ -56,4 +60,6 @@ A test mocks a native capability at its `core` wrapper (`DEV-1`), not at the nat
 - A test that renders a screen and asserts only that it did not throw.
 - A passing test that mocks the api module to return exactly what the assertion checks, with no code in between.
 - A fixture edited to make an old test pass after the behaviour changed, instead of the test.
+- A date test that passes on the author's machine and is skipped or wrong in CI, because the suite does not pin its time zone.
+- A reference case rebuilt through a helper and checked with `toMatchObject`, so a dropped output field still passes.
 - A new native mock written inline in one test file while the same module is imported by ten others.
