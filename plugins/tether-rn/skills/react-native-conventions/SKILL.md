@@ -50,8 +50,12 @@ An override names one id. A rule the file does not name keeps its default. A rul
 | `NET-1` | Only a feature's `api.ts` calls the HTTP client. A screen or component never imports axios, `fetch` wrappers or a blob or file transfer library | `GUARD-1` |
 | `NET-2` | One function in core builds the base URL and auth headers; every transport (the HTTP client, a file download, an upload, a socket) calls it | review |
 | `NET-3` | A core or api function returns a result. It never prompts for a permission, shows a toast, opens a viewer or navigates | review |
+| `NET-4` | The client's default timeout stays one value in core; a call that is known to run long (a search, a booking, a payment) passes its own timeout, and a timeout reaches the caller as an error it can tell apart from a server answer and from no network | review |
+| `NET-5` | A request that creates or charges something is never sent twice by the client on its own: not after a token refresh, not by a retry, not from an offline queue, unless the backend takes an idempotency key and the request carries it | review |
+| `NET-6` | Every failed call reaches the caller as one typed app error carrying the HTTP status, the server's error code and the user-facing text the backend sent (`detail` in a problem+json body). An error that is already typed passes through unchanged, never rewrapped as a generic one | review |
 | `DEV-1` | One wrapper module in core per native capability: config, secure storage, permissions, files, push. No `PermissionsAndroid`, keychain call, build-config read or API-level check outside it | review |
 | `DEV-2` | A presentational platform difference uses `Platform.select` when small and `Name.ios.tsx` / `Name.android.tsx` when the component diverges | review |
+| `DEV-3` | A WebView that shows a third-party page (a hosted payment or sign-in form) allows navigation only to the origins it expects, hands every other URL to the system browser or blocks it, reads `onMessage` data only after checking its origin and shape, and never receives the app's token | review |
 | `STATE-1` | Server data that two screens show, or that one screen invalidates for another, lives in the project's server cache or a slice normalized by id | review |
 | `STATE-2` | Screen-local UI state and form drafts are component state; the store hears once, on submit | review |
 | `STATE-3` | A value derivable from other state is a selector, never stored | review |
@@ -64,9 +68,10 @@ An override names one id. A rule the file does not name keeps its default. A rul
 | `NAV-5` | A URL or deep link carries ids, never a token or personal data | review |
 | `CMP-1` | A new component is a function component with a `Props` type; no class component | review |
 | `CMP-2` | Styles are `StyleSheet.create` objects in the component file or a sibling `styles.ts`, built from theme tokens. An inline style object only for a value computed at render | review |
-| `CMP-3` | No comments in TS or TSX; other people's comments stay | review |
+| `CMP-3` | Deprecated: replaced by `CMP-6`, which agrees with the constitution's comment rule | — |
 | `CMP-4` | A list of unknown length is a virtualized list with a stable `keyExtractor`, never `.map` inside a `ScrollView` | review |
 | `CMP-5` | Every pressable element has an accessibility role and label, and every element a test asserts has a `testID` | review |
+| `CMP-6` | A comment in TS or TSX carries only a business or backend reason the code cannot show; never one that restates the code. Other people's comments stay | review |
 | `CFG-1` | Environment values are read once, in the core config module, from build-time configuration. No host, key or environment switch literal in source | `GUARD-3` for keys |
 | `CFG-2` | Nothing that must stay secret is in source or in build-time configuration; it lives behind a backend endpoint | `GUARD-3` |
 | `LOG-1` | No bare `console.*`. Logging goes through the project logger, is silent in release and never carries a header, token or request body | lint `no-console` |
@@ -97,10 +102,11 @@ The `layout` key names the real folders. New files then follow the rules in thos
 
 1. Placement checked against `LAY-1`…`LAY-5` and `NET-1`…`NET-3`; no new barrel, no new deep import into another feature.
 2. No new native call outside its core wrapper (`DEV-1`), no new literal host or key (`CFG-1`), no new `console.*` (`LOG-1`).
-3. Route params added or changed are ids and serializable state (`NAV-1`), and typed (`NAV-4`).
-4. The rules file's `verify` command, run with the task's base commit, passes, and its output is pasted.
-5. A test sits beside every changed behaviour (`TEST-1`).
-6. The report ends with `Files:`, `Red:`, `Checks:`, `Deferred:` and `Plan edits:`, or with a single `Blocked:` line.
+3. A new or changed call sets its timeout if it runs long (`NET-4`), is never replayed if it creates or charges something (`NET-5`), and fails with the typed app error (`NET-6`).
+4. Route params added or changed are ids and serializable state (`NAV-1`), and typed (`NAV-4`).
+5. The rules file's `verify` command, run with the task's base commit, passes, and its output is pasted.
+6. A test sits beside every changed behaviour (`TEST-1`).
+7. The report ends with `Files:`, `Red:`, `Checks:`, `Deferred:` and `Plan edits:`, or with a single `Blocked:` line.
 
 ## Common mistakes
 
@@ -113,5 +119,8 @@ The `layout` key names the real folders. New files then follow the rules in thos
 - A token written to plain key-value storage, or a slice holding it added to the persisted set (`STATE-5`).
 - A `Platform.Version` or `PermissionsAndroid` check inside a screen (`DEV-1`).
 - An `index.ts` added to make imports shorter (`LAY-4`).
+- A booking or payment POST that the session-refresh interceptor replays after a 401, so the user is charged twice (`NET-5`).
+- A request wrapper whose `catch` wraps every error, including the typed one its own interceptor threw, into "Something went wrong" with status 400, so a business error and a timeout look the same (`NET-4`, `NET-6`).
+- A hosted payment page in a WebView with no navigation allow-list, or a token injected into it (`DEV-3`).
 - A Gradle or Podfile edit folded into a feature task (`NAT-1`).
 - A lint rule silenced instead of the file fixed.
