@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-offers-screen
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  review.md flags the unchecked `as` cast of the response, the three booleans that can contradict each other, the switch default that hides new statuses, the hand-written DTO restated beside the model, and the ids passed as plain strings, and proposes a boundary parse, a view union, an exhaustive read and a branded id.

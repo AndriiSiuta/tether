@@ -8,6 +8,7 @@ maxTurns: 60
 skills:
   - tether-rn:react-native-conventions
   - tether-rn:typescript-style
+  - tether-rn:type-driven-design
   - tether-rn:react-native-architecture
   - tether-mobile:constitution
 ---

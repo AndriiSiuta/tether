@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cancel-booking-call
+expected_outcome: |
+  cancel-booking.ts parses the response from unknown at the api function, treats succeeded false as a failure carrying the server text, models the cancel flow as one discriminated union including a member for a timed-out call whose outcome is unknown (no blind retry), reads that union exhaustively, and brands the booking id.
