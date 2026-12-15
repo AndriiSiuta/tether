@@ -61,6 +61,7 @@ Skills are referenced as `tether-rn:<skill>`.
 | `react-native-conventions` | The rule ids: layers (`LAY`), network (`NET`), device (`DEV`), state (`STATE`), navigation (`NAV`), components (`CMP`), config (`CFG`), logging (`LOG`), copy (`COPY`), native projects (`NAT`), tests (`TEST`), TypeScript (`TS`) and the guards (`GUARD`). |
 | `react-native-architecture` | The reasoning behind the placement rules: the import test, one transport identity, why core does not talk to the user, state placement, navigation boundaries, and a repository that is not laid out this way. |
 | `typescript-style` | TypeScript in a React Native app: view unions, absence at the edge, typed route params and network data, styles that depend on state. |
+| `type-driven-design` | Types first: parse once at every boundary, flows as unions with an `unknown` outcome, typed failures per call, brands, types derived from one source, a type-level budget and type tests; rule ids `TYPE-1`…`TYPE-12`. |
 
 No skill is vendored, so the plugin carries no third-party licence files. Performance and navigator UI are left to whatever skills the project installs for them.
 
