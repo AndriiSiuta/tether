@@ -5,6 +5,7 @@ model: opus
 skills:
   - tether-nx:angular-nx-conventions
   - tether-nx:typescript-style
+  - tether-nx:type-driven-design
   - tether-web:constitution
   - tether-web:testing-jest-spectator
   - tether-web:tailwind-tokens

@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const families = 'LAY|NET|DEV|STATE|NAV|CMP|CFG|LOG|COPY|NAT|TEST|TS|GUARD|CON';
+const families = 'LAY|NET|DEV|STATE|NAV|CMP|CFG|LOG|COPY|NAT|TEST|TS|TYPE|GUARD|CON';
 const citation = new RegExp(`\\b(${families})-(\\d+)\\b(?:\`?\\s*(?:…|\\.\\.\\.|to)\\s*\`?(?:\\1)-(\\d+)\\b)?`, 'g');
 const definition = new RegExp(`^\\|\\s*\`?(${families})-(\\d+)\`?\\s*\\|`, 'gm');
 

@@ -2,6 +2,19 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## v0.11.0
+
+Type-driven design for React Native and Angular.
+
+### tether-rn 0.3.0, tether-nx 0.7.0
+- New skill `type-driven-design` in both plugins, with rule ids `TYPE-1`…`TYPE-12`: types before code, one source per shape, parse once at every boundary (an HTTP response, storage, a deep link or push, a native module, config), parse failures that never reach render, flows as discriminated unions with an `unknown` outcome for a lost submit answer, exhaustive reads, typed failures per call with throws for bugs, branded ids and units, `satisfies` and `const` type parameters instead of `as`, declared return types, a type-level budget and `*.test-d.ts` type tests. References cover boundaries, domain modelling, inference patterns from TanStack, tRPC, Hono, Elysia, Zod, Valibot, ArkType, TypeBox, Effect, ts-pattern, neverthrow, type-fest and abitype, and when to adopt each library through an ADR.
+
+### tether-mobile 0.3.0, tether-web 0.7.0
+- `implementer`, `planner` and `conventions-reviewer` preload `type-driven-design`; the conventions reviewer checks `TYPE-1`…`TYPE-12` on the touched TypeScript files.
+
+### Repository
+- The rule-id tests know the `TYPE` family, and the neutrality check allows the `@typescript` and `@standard-schema` scopes.
+
 ## v0.10.0
 
 Lessons from the first full run of the mobile workflow on a bare React Native app.

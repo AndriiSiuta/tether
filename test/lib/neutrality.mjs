@@ -13,6 +13,8 @@ export const ALLOWED_SCOPES = new Set([
   'ngrx',
   'ngx-translate',
   'typescript-eslint',
+  'typescript',
+  'standard-schema',
   'types',
   'testing-library',
   'axe-core',

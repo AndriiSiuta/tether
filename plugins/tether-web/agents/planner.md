@@ -8,6 +8,7 @@ maxTurns: 60
 skills:
   - tether-nx:angular-nx-conventions
   - tether-nx:typescript-style
+  - tether-nx:type-driven-design
   - tether-nx:angular-architecture
   - tether-web:constitution
 ---

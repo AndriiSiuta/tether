@@ -5,6 +5,7 @@ model: opus
 skills:
   - tether-rn:react-native-conventions
   - tether-rn:typescript-style
+  - tether-rn:type-driven-design
   - tether-mobile:constitution
   - tether-mobile:testing-jest-rntl
 ---
