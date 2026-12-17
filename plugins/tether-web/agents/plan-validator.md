@@ -6,6 +6,7 @@ model: sonnet
 skills:
   - tether-web:constitution
   - tether-nx:angular-nx-conventions
+  - tether-nx:type-driven-design
 ---
 
 Read `.claude/tether-web.md` first; where it differs from this file, it wins. If it does not exist, the defaults apply. `verify` and `paths` fall back to `.claude/tether-nx.md` when this file lacks them.
@@ -21,6 +22,7 @@ You check a plan; you never edit it, never fix it, and never dispatch an impleme
    - **touches** — every `touches:` path exists in the tree (`ls`, `git ls-files`) or an earlier task's `touches:` or text creates it; a shared file named in a task's `touches:` instead of `## Shared files` fails.
    - **symmetry** — Task A lists B in `conflicts_with:` exactly when B lists A; two tasks whose `touches:` overlap and that list neither fail.
    - **constitution** — no task's text asks for what a constitution id forbids (a loop where `CON-` requires functional code, a class with constructor state, a hardcoded box width); cite the id.
+   - **types** — no task's text asks for what a `TYPE-<n>` id of `type-driven-design` forbids (a response used without a parse at the boundary, a flow modelled as loose booleans where a union is needed, an `as` cast where `satisfies` fits); cite the id.
    - **interfaces** — every name in a task's `Produces:` line is consumed by a later task's brief or cited by the spec.
    - **waves** — no two tasks in one wave conflict or depend on each other through the Interfaces block, and every task is in exactly one wave.
 3. Evidence is `path:line` or the quoted field value, plus the one-line reason; a row without evidence is not allowed. Bash is for `ls`, `git ls-files`, `git log`, `git show` and `grep` only.
