@@ -2,6 +2,15 @@
 
 All notable changes to the `tether` marketplace and its plugins. Versions follow the plugins' `version` fields; tags cover the whole repository.
 
+## v0.12.0
+
+Type-driven design reaches every tether-web agent that writes, checks or reviews TypeScript.
+
+### tether-web 0.8.0
+- `implementer-mechanical` preloads `type-driven-design`: the types it writes hold `TYPE-1`…`TYPE-12`, and a brief whose verbatim code breaks one is `Blocked:` with the id.
+- `code-reviewer` preloads `type-driven-design` and adds a types pass to its correctness hunt: an unparsed boundary, a parse failure that reaches the template, a non-exhaustive read over a union, an `as` cast that hides a wrong shape.
+- `plan-validator` preloads `type-driven-design` and adds a `types` check: no task asks for what a `TYPE-<n>` id forbids.
+
 ## v0.11.0
 
 Type-driven design for React Native and Angular.
